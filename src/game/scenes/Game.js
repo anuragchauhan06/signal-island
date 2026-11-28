@@ -22,6 +22,9 @@ export class Game extends Scene {
         this.load.image('rock', 'nature/rock_big.png');
         this.load.image('mossyRock', 'nature/rock_mossy.png');
         this.load.image('bush', 'nature/bush_green.png');
+
+        //player
+        this.load.image('player', 'player/islander_explorer.png');
     }
 
     create() {
@@ -139,12 +142,12 @@ export class Game extends Scene {
         addRock(19, 17, 'bush');
 
         // Player
-        this.player = this.add.circle(
-            512, 384, 12, 0xFFD166
-        );
+       this.player = this.add.image(
+    512, 384, 'player'
+    );
 
-        this.player.setDepth(10);
-
+    this.player.setScale(2);
+    this.player.setDepth(10);
         this.speed = 220;
 
         // Keyboard controls
