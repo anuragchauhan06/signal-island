@@ -5,6 +5,7 @@ import { AUTO, Scale,Game } from 'phaser';
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
 const config = {
     type: AUTO,
+    pixelArt: true,
     width: 1024,
     height: 768,
     parent: 'game-container',

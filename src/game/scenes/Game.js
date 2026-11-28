@@ -6,68 +6,239 @@ export class Game extends Scene {
         super('Game');
     }
 
+    preload() {
+        this.load.setPath('assets');
+
+        // Ground
+        this.load.image('grass', 'ground/grass_1.png');
+        this.load.image('grass2', 'ground/grass_2.png');
+        this.load.image('sand', 'ground/sand_1.png');
+
+        // Water
+        this.load.image('water', 'water/water_deep.png');
+
+        // Nature
+        this.load.image('palm', 'nature/palm_tree_top_2.png');
+        this.load.image('rock', 'nature/rock_big.png');
+        this.load.image('mossyRock', 'nature/rock_mossy.png');
+        this.load.image('bush', 'nature/bush_green.png');
+    }
+
     create() {
-        // Create our island background
-        this.cameras.main.setBackgroundColor('#397D45');
+        const tileSize = 32;
 
-        // Add a simple player placeholder
-        this.player = this.add.circle(400, 300, 18, 0xFFD166);
+        // Ocean background
+        this.add.tileSprite(
+            0, 0, 1024, 768, 'water'
+        )
+        .setOrigin(0)
+        .setTileScale(2);
 
-        // Create keyboard controls
+        // Island shape: left and right tile boundaries per row
+        const shape = [
+            [14, 17],
+            [11, 20],
+            [9, 22],
+            [8, 23],
+            [7, 24],
+            [6, 25],
+            [6, 25],
+            [5, 26],
+            [5, 26],
+            [5, 26],
+            [6, 25],
+            [6, 25],
+            [7, 24],
+            [8, 23],
+            [9, 22],
+            [11, 20],
+            [14, 17]
+        ];
+
+        this.islandRows = Array(24).fill(null);
+
+        // Draw sandy island
+        shape.forEach(([left, right], index) => {
+            const y = index + 3;
+
+            this.islandRows[y] = [left, right];
+
+            for (let x = left; x <= right; x++) {
+                this.add.image(
+                    x * tileSize,
+                    y * tileSize,
+                    'sand'
+                )
+                .setOrigin(0)
+                .setDisplaySize(tileSize, tileSize);
+            }
+        });
+
+        // Draw grass inside the sandy border
+        shape.forEach(([left, right], index) => {
+            const y = index + 3;
+
+            for (let x = left + 1; x < right; x++) {
+                const tile = (x * 7 + y * 3) % 17 === 0
+                    ? 'grass2'
+                    : 'grass';
+
+                this.add.image(
+                    x * tileSize,
+                    y * tileSize,
+                    tile
+                )
+                .setOrigin(0)
+                .setDisplaySize(tileSize, tileSize);
+            }
+        });
+
+        // Objects that block player movement
+        this.obstacles = [];
+
+        const addTree = (gridX, gridY) => {
+            const x = gridX * tileSize + 16;
+            const y = gridY * tileSize + 30;
+
+            this.add.image(x, y, 'palm')
+                .setOrigin(0.5, 1)
+                .setScale(3);
+
+            this.obstacles.push({
+                x,
+                y: y - 8,
+                width: 22,
+                height: 14
+            });
+        };
+
+        const addRock = (gridX, gridY, key) => {
+            const x = gridX * tileSize + 16;
+            const y = gridY * tileSize + 16;
+
+            this.add.image(x, y, key)
+                .setScale(2);
+
+            this.obstacles.push({
+                x,
+                y,
+                width: 24,
+                height: 20
+            });
+        };
+
+        // Place trees and rocks
+        addTree(11, 8);
+        addTree(21, 9);
+        addTree(10, 15);
+        addTree(22, 14);
+
+        addRock(15, 7, 'rock');
+        addRock(19, 13, 'mossyRock');
+        addRock(13, 17, 'rock');
+        addRock(19, 17, 'bush');
+
+        // Player
+        this.player = this.add.circle(
+            512, 384, 12, 0xFFD166
+        );
+
+        this.player.setDepth(10);
+
+        this.speed = 220;
+
+        // Keyboard controls
         this.cursors = this.input.keyboard.createCursorKeys();
         this.wasd = this.input.keyboard.addKeys('W,A,S,D');
 
-        // Movement speed
-        this.speed = 220;
+        // Check whether the player is on the island
+        this.isInsideIsland = (x, y) => {
+            const radius = 10;
 
-        // Add a title
+            const points = [
+                [x - radius, y],
+                [x + radius, y],
+                [x, y - radius],
+                [x, y + radius]
+            ];
+
+            return points.every(([px, py]) => {
+                const col = Math.floor(px / tileSize);
+                const row = Math.floor(py / tileSize);
+                const bounds = this.islandRows[row];
+
+                return bounds &&
+                    col >= bounds[0] &&
+                    col <= bounds[1];
+            });
+        };
+
+        // Check collision with trees and rocks
+        this.isBlocked = (x, y) => {
+            if (!this.isInsideIsland(x, y)) {
+                return true;
+            }
+
+            const radius = 12;
+
+            return this.obstacles.some(obstacle => {
+                return (
+                    Math.abs(x - obstacle.x) <
+                        radius + obstacle.width / 2 &&
+                    Math.abs(y - obstacle.y) <
+                        radius + obstacle.height / 2
+                );
+            });
+        };
+
+        // Game title
         this.add.text(20, 20, 'SIGNAL ISLAND', {
             fontSize: '24px',
             color: '#ffffff',
-            fontStyle: 'bold'
-        });
-
-        this.add.text(20, 55, 'Move: WASD / Arrow Keys', {
-            fontSize: '16px',
-            color: '#ffffff'
-        });
+            fontStyle: 'bold',
+            stroke: '#000000',
+            strokeThickness: 4
+        }).setDepth(100);
     }
 
-    
-update(time, delta) {
-    let velocityX = 0;
-    let velocityY = 0;
+    update(time, delta) {
+        let vx = 0;
+        let vy = 0;
 
-    // Horizontal movement
-    if (this.cursors.left.isDown || this.wasd.A.isDown) {
-        velocityX = -1;
-    } else if (this.cursors.right.isDown || this.wasd.D.isDown) {
-        velocityX = 1;
+        if (this.cursors.left.isDown || this.wasd.A.isDown) {
+            vx = -1;
+        } else if (this.cursors.right.isDown || this.wasd.D.isDown) {
+            vx = 1;
+        }
+
+        if (this.cursors.up.isDown || this.wasd.W.isDown) {
+            vy = -1;
+        } else if (this.cursors.down.isDown || this.wasd.S.isDown) {
+            vy = 1;
+        }
+
+        // Normalize diagonal movement
+        const length = Math.hypot(vx, vy);
+
+        if (length > 0) {
+            vx /= length;
+            vy /= length;
+        }
+
+        const movement = this.speed * delta / 1000;
+
+        // Horizontal movement and collision
+        const nextX = this.player.x + vx * movement;
+
+        if (!this.isBlocked(nextX, this.player.y)) {
+            this.player.x = nextX;
+        }
+
+        // Vertical movement and collision
+        const nextY = this.player.y + vy * movement;
+
+        if (!this.isBlocked(this.player.x, nextY)) {
+            this.player.y = nextY;
+        }
     }
-
-    // Vertical movement
-    if (this.cursors.up.isDown || this.wasd.W.isDown) {
-        velocityY = -1;
-    } else if (this.cursors.down.isDown || this.wasd.S.isDown) {
-        velocityY = 1;
-    }
-
-    // Normalize diagonal movement
-    const length = Math.hypot(velocityX, velocityY);
-
-    if (length > 0) {
-        velocityX /= length;
-        velocityY /= length;
-    }
-
-    // Move player
-    const movement = this.speed * (delta / 1000);
-
-    this.player.x += velocityX * movement;
-    this.player.y += velocityY * movement;
-
-    // Keep player inside the screen
-    this.player.x = Math.max(18, Math.min(1006, this.player.x));
-    this.player.y = Math.max(18, Math.min(750, this.player.y));
-}
 }
