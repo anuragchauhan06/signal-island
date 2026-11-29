@@ -24,11 +24,28 @@ export class Game extends Scene {
         this.load.image('bush', 'nature/bush_green.png');
 
         //player
-        this.load.image('player', 'player/islander_explorer.png');
+        this.load.spritesheet('player', 'player/explorer-sheet.png', {
+    frameWidth: 16,
+    frameHeight: 16
+});
     }
 
     create() {
         const tileSize = 32;
+        // Player animations
+const directions = ['down', 'left', 'right', 'up'];
+
+directions.forEach((direction, row) => {
+    this.anims.create({
+        key: `walk-${direction}`,
+        frames: this.anims.generateFrameNumbers('player', {
+            start: row * 5,
+            end: row * 5 + 4
+        }),
+        frameRate: 8,
+        repeat: -1
+    });
+});
 
         // Ocean background
         this.add.tileSprite(
@@ -142,12 +159,14 @@ export class Game extends Scene {
         addRock(19, 17, 'bush');
 
         // Player
-       this.player = this.add.image(
-    512, 384, 'player'
-    );
+      this.player = this.add.sprite(
+    512, 384, 'player', 0
+);
 
-    this.player.setScale(2);
-    this.player.setDepth(10);
+this.player.setScale(2);
+this.player.setDepth(10);
+
+this.playerDirection = 'down';
         this.speed = 220;
 
         // Keyboard controls
