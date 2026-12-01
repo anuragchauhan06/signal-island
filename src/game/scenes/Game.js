@@ -184,6 +184,39 @@ fragmentPositions.forEach(([gridX, gridY]) => {
 
     this.fragments.push(fragment);
 });
+// Signal beacon
+const beaconX = 16 * tileSize + 16;
+const beaconY = 15 * tileSize + 16;
+
+this.beacon = this.add.container(beaconX, beaconY);
+
+// Stone base
+const beaconBase = this.add.ellipse(
+    0, 8, 42, 16, 0x263238
+);
+
+// Beacon tower
+const beaconTower = this.add.rectangle(
+    0, -7, 20, 34, 0x78909c
+);
+
+// Glowing signal crystal
+const beaconCrystal = this.add.triangle(
+    0, -32,
+    0, -13,
+    -11, 7,
+    11, 7,
+    0x00ffff
+);
+
+this.beacon.add([
+    beaconBase,
+    beaconTower,
+    beaconCrystal
+]);
+
+this.beacon.setDepth(6);
+this.beacon.setVisible(false);
 
 // Camera follow
 this.cameras.main.setBounds(0, 0, 1024, 768);
@@ -313,6 +346,9 @@ this.fragments = this.fragments.filter(fragment => {
         this.fragmentText.setText(
     `Energy: ${this.fragmentCount}/3`
 );
+if (this.fragmentCount === 3) {
+    this.beacon.setVisible(true);
+}
 
         console.log(
             `Energy fragments: ${this.fragmentCount}/3`
