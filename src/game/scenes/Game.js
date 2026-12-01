@@ -24,10 +24,7 @@ export class Game extends Scene {
         this.load.image('bush', 'nature/bush_green.png');
 
         //player
-        this.load.spritesheet('player', 'player/explorer-sheet.png', {
-    frameWidth: 16,
-    frameHeight: 16
-});
+        this.load.image('player', 'player/islander_explorer.png');
     }
 
     create() {
@@ -159,9 +156,7 @@ directions.forEach((direction, row) => {
         addRock(19, 17, 'bush');
 
         // Player
-      this.player = this.add.sprite(
-    512, 384, 'player', 0
-);
+     this.player = this.add.image(512, 384, 'player');
 
 this.player.setScale(2);
 this.player.setDepth(10);
