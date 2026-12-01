@@ -189,6 +189,20 @@ fragmentPositions.forEach(([gridX, gridY]) => {
 this.cameras.main.setBounds(0, 0, 1024, 768);
 this.cameras.main.setZoom(1.35);
 this.cameras.main.startFollow(this.player, true, 0.08, 0.08);
+// Energy counter HUD
+this.fragmentText = this.add.text(150, 145, 'Energy: 0/3', {
+    fontSize: '24px',
+    color: '#ffffff',
+    fontStyle: 'bold',
+    stroke: '#000000',
+    strokeThickness: 5,
+    backgroundColor: '#18352b',
+    padding: { x: 10, y: 6 }
+});
+
+this.fragmentText
+    .setScrollFactor(0)
+    .setDepth(1000);
 
 this.playerDirection = 'down';
         this.speed = 220;
@@ -296,6 +310,9 @@ this.fragments = this.fragments.filter(fragment => {
     if (distance < 20) {
         fragment.destroy();
         this.fragmentCount++;
+        this.fragmentText.setText(
+    `Energy: ${this.fragmentCount}/3`
+);
 
         console.log(
             `Energy fragments: ${this.fragmentCount}/3`
