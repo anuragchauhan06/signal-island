@@ -161,6 +161,11 @@ directions.forEach((direction, row) => {
 this.player.setScale(2);
 this.player.setDepth(10);
 
+// Camera follow
+this.cameras.main.setBounds(0, 0, 1024, 768);
+this.cameras.main.setZoom(1.35);
+this.cameras.main.startFollow(this.player, true, 0.08, 0.08);
+
 this.playerDirection = 'down';
         this.speed = 220;
 
