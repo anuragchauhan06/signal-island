@@ -161,6 +161,30 @@ directions.forEach((direction, row) => {
 this.player.setScale(2);
 this.player.setDepth(10);
 
+// Energy fragments
+this.fragments = [];
+this.fragmentCount = 0;
+
+const fragmentPositions = [
+    [8, 10],
+    [24, 11],
+    [18, 5]
+];
+
+fragmentPositions.forEach(([gridX, gridY]) => {
+    const x = gridX * tileSize + 16;
+    const y = gridY * tileSize + 16;
+
+    const fragment = this.add.star(
+        x, y, 5, 5, 11, 0x00ffff
+    );
+
+    fragment.setDepth(5);
+    fragment.setStrokeStyle(2, 0xffffff);
+
+    this.fragments.push(fragment);
+});
+
 // Camera follow
 this.cameras.main.setBounds(0, 0, 1024, 768);
 this.cameras.main.setZoom(1.35);
@@ -262,5 +286,26 @@ this.playerDirection = 'down';
         if (!this.isBlocked(this.player.x, nextY)) {
             this.player.y = nextY;
         }
+        // Collect energy fragments
+this.fragments = this.fragments.filter(fragment => {
+    const distance = Math.hypot(
+    this.player.x - fragment.x,
+    this.player.y - fragment.y
+);
+
+    if (distance < 20) {
+        fragment.destroy();
+        this.fragmentCount++;
+
+        console.log(
+            `Energy fragments: ${this.fragmentCount}/3`
+        );
+
+        return false;
+    }
+
+    return true;
+});
+     
     }
 }
