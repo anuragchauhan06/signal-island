@@ -311,6 +311,8 @@ this.playerDirection = 'down';
         this.cursors = this.input.keyboard.createCursorKeys();
         this.wasd = this.input.keyboard.addKeys('W,A,S,D');
         this.interactKey = this.input.keyboard.addKey('E');
+        this.startKey = this.input.keyboard.addKey('SPACE');
+this.gameStarted = false;
 
         // Check whether the player is on the island
         this.isInsideIsland = (x, y) => {
@@ -378,9 +380,66 @@ this.completionText
     .setScrollFactor(0)
     .setDepth(2000)
     .setVisible(false);
+
+    // Start screen overlay
+this.startOverlay = this.add.rectangle(
+    512, 384, 1024, 768,
+    0x000000, 0.75
+);
+
+this.startOverlay
+    .setScrollFactor(0)
+    .setDepth(3000);
+
+this.startTitle = this.add.text(
+    512, 250,
+    'SIGNAL ISLAND',
+    {
+        fontSize: '56px',
+        color: '#00ffff',
+        fontStyle: 'bold',
+        stroke: '#000000',
+        strokeThickness: 7
     }
+).setOrigin(0.5).setScrollFactor(0).setDepth(3001);
+
+this.startDescription = this.add.text(
+    512, 340,
+    'Collect 3 energy fragments and restore the signal.',
+    {
+        fontSize: '20px',
+        color: '#ffffff'
+    }
+).setOrigin(0.5).setScrollFactor(0).setDepth(3001);
+
+this.startPrompt = this.add.text(
+    512, 440,
+    'PRESS SPACE OR CLICK TO START',
+    {
+        fontSize: '24px',
+        color: '#ffff00',
+        fontStyle: 'bold'
+    }
+).setOrigin(0.5).setScrollFactor(0).setDepth(3001);
+}
 
     update(time, delta) {
+        
+        if (!this.gameStarted) {
+    if (
+        Input.Keyboard.JustDown(this.startKey) ||
+        this.input.activePointer.justDown
+    ) {
+        this.gameStarted = true;
+
+        this.startOverlay.destroy();
+        this.startTitle.destroy();
+        this.startDescription.destroy();
+        this.startPrompt.destroy();
+    }
+
+    return;
+}
         let vx = 0;
         let vy = 0;
         // Gentle ocean movement
