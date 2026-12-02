@@ -205,9 +205,18 @@ oceanParticlePositions.forEach(([x, y]) => {
     });
 });
 
-        // Player
-     this.player = this.add.image(512, 384, 'player');
+        // PlayerShadow
+this.playerShadow = this.add.ellipse(
+    512, 397,
+    22, 10,
+    0x000000,
+    0.3
+);
 
+this.playerShadow.setDepth(9);
+
+// Player
+this.player = this.add.image(512, 384, 'player');
 this.player.setScale(2);
 this.player.setDepth(10);
 
@@ -572,6 +581,14 @@ if (this.beacon.visible && !this.beaconActivated) {
 } else {
     this.beaconPrompt.setVisible(false);
 }
+// Follow player with shadow
+this.playerShadow.setPosition(
+    this.player.x,
+    this.player.y + 13
+);
+
+this.playerShadow.setDepth(this.player.y - 1);
+this.player.setDepth(this.player.y);
     }
 
     playTone(frequency, duration, type = 'sine', volume = 0.12) {
