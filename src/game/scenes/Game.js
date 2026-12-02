@@ -50,10 +50,13 @@ directions.forEach((direction, row) => {
 });
 
         // Ocean background
-        this.add.tileSprite(
-            0, 0, 1024, 768, 'water'
-        )
-        .setOrigin(0)
+       this.water = this.add.tileSprite(
+    512, 384,
+    1024, 768,
+    'water'
+);
+
+this.water.setDepth(-10)
         .setTileScale(2);
 
         // Island shape: left and right tile boundaries per row
@@ -338,6 +341,9 @@ this.completionText
     update(time, delta) {
         let vx = 0;
         let vy = 0;
+        // Gentle ocean movement
+this.water.tilePositionX += 0.015 * delta;
+this.water.tilePositionY += 0.005 * delta;
 
         if (this.cursors.left.isDown || this.wasd.A.isDown) {
             vx = -1;
