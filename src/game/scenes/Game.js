@@ -31,6 +31,11 @@ export class Game extends Scene {
         const tileSize = 32;
         // Player animations
 const directions = ['down', 'left', 'right', 'up'];
+// Audio system
+const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+this.audioContext = new AudioContextClass();
 
 directions.forEach((direction, row) => {
     this.anims.create({
@@ -379,6 +384,14 @@ this.fragments = this.fragments.filter(fragment => {
     if (distance < 20) {
         fragment.destroy();
         this.fragmentCount++;
+
+        // Fragment collection sound
+this.playTone(660, 0.10);
+
+this.time.delayedCall(90, () => {
+    this.playTone(990, 0.12);
+});
+
         this.fragmentText.setText(
     `Energy: ${this.fragmentCount}/3`
 );
@@ -416,8 +429,50 @@ if (this.beacon.visible && !this.beaconActivated) {
     this.beaconPrompt.setVisible(false);
 }
     }
+
+    playTone(frequency, duration, type = 'sine', volume = 0.12) {
+    const context = this.audioContext;
+
+    if (!context) return;
+
+    if (context.state === 'suspended') {
+        context.resume();
+    }
+
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(
+        frequency,
+        context.currentTime
+    );
+
+    gain.gain.setValueAtTime(volume, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        context.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+
+    oscillator.start();
+    oscillator.stop(context.currentTime + duration);
+}
+
     activateBeacon() {
     this.beaconActivated = true;
+    // Beacon activation sound
+this.playTone(523, 0.18);
+
+this.time.delayedCall(130, () => {
+    this.playTone(659, 0.18);
+});
+
+this.time.delayedCall(260, () => {
+    this.playTone(784, 0.30);
+});
     this.beaconPrompt.setVisible(false);
 
     // Change crystal colour
