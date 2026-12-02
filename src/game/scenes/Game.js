@@ -164,6 +164,7 @@ this.player.setDepth(10);
 // Energy fragments
 this.fragments = [];
 this.fragmentCount = 0;
+this.beaconActivated = false;
 
 const fragmentPositions = [
     [8, 10],
@@ -309,6 +310,24 @@ this.playerDirection = 'down';
             stroke: '#000000',
             strokeThickness: 4
         }).setDepth(100);
+
+        this.completionText = this.add.text(
+    512, 220,
+    'SIGNAL RESTORED!',
+    {
+        fontSize: '32px',
+        color: '#00ffff',
+        fontStyle: 'bold',
+        stroke: '#000000',
+        strokeThickness: 6
+    }
+);
+
+this.completionText
+    .setOrigin(0.5)
+    .setScrollFactor(0)
+    .setDepth(2000)
+    .setVisible(false);
     }
 
     update(time, delta) {
@@ -378,7 +397,7 @@ if (this.fragmentCount === 3) {
 });
    
 // Beacon proximity detection
-if (this.beacon.visible) {
+if (this.beacon.visible && !this.beaconActivated) {
     const distanceToBeacon = Math.hypot(
         this.player.x - this.beacon.x,
         this.player.y - this.beacon.y
@@ -398,9 +417,42 @@ if (this.beacon.visible) {
 }
     }
     activateBeacon() {
+    this.beaconActivated = true;
     this.beaconPrompt.setVisible(false);
 
-    this.beaconCrystal?.setFillStyle(0x00ff66);
+    // Change crystal colour
+    this.beaconCrystal.setFillStyle(0x00ff66);
+
+    // Create energy pulse
+    const pulse = this.add.circle(
+        this.beacon.x,
+        this.beacon.y,
+        12,
+        0x00ffff,
+        0.5
+    );
+
+    pulse.setStrokeStyle(3, 0xffffff);
+    pulse.setDepth(7);
+
+    this.tweens.add({
+        targets: pulse,
+        scale: 10,
+        alpha: 0,
+        duration: 1000,
+        ease: 'Cubic.easeOut',
+        onComplete: () => pulse.destroy()
+    });
+
+    // Show completion message
+    this.completionText.setVisible(true);
+
+    this.tweens.add({
+        targets: this.completionText,
+        alpha: 1,
+        duration: 700,
+        ease: 'Power2'
+    });
 
     console.log('SIGNAL ACTIVATED!');
 }
