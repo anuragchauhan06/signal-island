@@ -121,36 +121,41 @@ this.water.setDepth(-10)
         // Objects that block player movement
         this.obstacles = [];
 
-        const addTree = (gridX, gridY) => {
-            const x = gridX * tileSize + 16;
-            const y = gridY * tileSize + 30;
+       const addTree = (gridX, gridY) => {
+    const x = gridX * tileSize + 16;
+    const y = gridY * tileSize + 30;
 
-            this.add.image(x, y, 'palm')
-                .setOrigin(0.5, 1)
-                .setScale(3);
+    const tree = this.add.image(x, y, 'palm')
+        .setOrigin(0.5, 1)
+        .setScale(3);
 
-            this.obstacles.push({
-                x,
-                y: y - 8,
-                width: 22,
-                height: 14
-            });
-        };
+    // Depth is based on the tree's base
+    tree.setDepth(y);
 
-        const addRock = (gridX, gridY, key) => {
-            const x = gridX * tileSize + 16;
-            const y = gridY * tileSize + 16;
+    this.obstacles.push({
+        x,
+        y: y - 8,
+        width: 22,
+        height: 14
+    });
+};
 
-            this.add.image(x, y, key)
-                .setScale(2);
+       const addRock = (gridX, gridY, key) => {
+    const x = gridX * tileSize + 16;
+    const y = gridY * tileSize + 16;
 
-            this.obstacles.push({
-                x,
-                y,
-                width: 24,
-                height: 20
-            });
-        };
+    const rock = this.add.image(x, y, key)
+        .setScale(2);
+
+    rock.setDepth(y + 10);
+
+    this.obstacles.push({
+        x,
+        y,
+        width: 24,
+        height: 20
+    });
+};
 
         // Place trees and rocks
         addTree(11, 8);
