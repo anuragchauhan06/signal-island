@@ -163,6 +163,48 @@ this.water.setDepth(-10)
         addRock(13, 17, 'rock');
         addRock(19, 17, 'bush');
 
+  // Floating ocean particles
+const oceanParticlePositions = [
+    [40, 40],
+    [250, 35],
+    [480, 30],
+    [750, 35],
+    [980, 50],
+
+    [35, 200],
+    [35, 400],
+    [35, 600],
+
+    [990, 200],
+    [990, 420],
+    [990, 620],
+
+    [180, 740],
+    [400, 745],
+    [650, 745],
+    [850, 735]
+];
+
+oceanParticlePositions.forEach(([x, y]) => {
+    const particle = this.add.circle(
+        x, y, 3, 0x00ffff, 0.85
+    );
+
+    particle.setDepth(-5);
+
+    this.tweens.add({
+        targets: particle,
+        y: y - 10,
+        alpha: 0.25,
+        scale: 1.5,
+        duration: 1800 + Math.random() * 1000,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+        delay: Math.random() * 1000
+    });
+});
+
         // Player
      this.player = this.add.image(512, 384, 'player');
 
