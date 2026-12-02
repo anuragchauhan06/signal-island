@@ -313,6 +313,7 @@ this.playerDirection = 'down';
         this.interactKey = this.input.keyboard.addKey('E');
         this.startKey = this.input.keyboard.addKey('SPACE');
 this.gameStarted = false;
+this.restartKey = this.input.keyboard.addKey('R');
 
         // Check whether the player is on the island
         this.isInsideIsland = (x, y) => {
@@ -381,6 +382,25 @@ this.completionText
     .setDepth(2000)
     .setVisible(false);
 
+    // Restart prompt
+this.restartText = this.add.text(
+    512, 280,
+    'PRESS R TO PLAY AGAIN',
+    {
+        fontSize: '22px',
+        color: '#ffff00',
+        fontStyle: 'bold',
+        stroke: '#000000',
+        strokeThickness: 4
+    }
+);
+
+this.restartText
+    .setOrigin(0.5)
+    .setScrollFactor(0)
+    .setDepth(2000)
+    .setVisible(false);
+
     // Start screen overlay
 this.startOverlay = this.add.rectangle(
     512, 384, 1024, 768,
@@ -424,7 +444,7 @@ this.startPrompt = this.add.text(
 }
 
     update(time, delta) {
-        
+
         if (!this.gameStarted) {
     if (
         Input.Keyboard.JustDown(this.startKey) ||
@@ -438,6 +458,14 @@ this.startPrompt = this.add.text(
         this.startPrompt.destroy();
     }
 
+    return;
+}
+// Restart after mission completion
+if (
+    this.beaconActivated &&
+    Input.Keyboard.JustDown(this.restartKey)
+) {
+    this.scene.restart();
     return;
 }
         let vx = 0;
@@ -608,6 +636,7 @@ this.time.delayedCall(260, () => {
 
     // Show completion message
     this.completionText.setVisible(true);
+    this.restartText.setVisible(true);
 
     this.tweens.add({
         targets: this.completionText,
