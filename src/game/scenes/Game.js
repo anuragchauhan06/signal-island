@@ -99,6 +99,36 @@ this.water.setDepth(-10)
             }
         });
 
+// Beach decorations: shells and tiny stones
+shape.forEach(([left, right], index) => {
+    const y = index + 3;
+
+    // Only decorate the sandy edge tiles
+    const beachTiles = [...new Set([left, right])];
+
+    beachTiles.forEach((x) => {
+        if ((x * 11 + y * 5) % 3 === 0) {
+            const isShell = (x + y) % 2 === 0;
+
+            const decoration = isShell
+                ? this.add.ellipse(
+                    x * tileSize + 16,
+                    y * tileSize + 16,
+                    7, 4,
+                    0xffd6a0
+                )
+                : this.add.circle(
+                    x * tileSize + 16,
+                    y * tileSize + 16,
+                    2,
+                    0xb0a69a
+                );
+
+            decoration.setDepth(y * tileSize + 2);
+        }
+    });
+});
+
         // Draw grass inside the sandy border
         shape.forEach(([left, right], index) => {
             const y = index + 3;
