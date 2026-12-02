@@ -117,7 +117,24 @@ this.water.setDepth(-10)
                 .setDisplaySize(tileSize, tileSize);
             }
         });
+// Decorative grass details
+shape.forEach(([left, right], index) => {
+    const y = index + 3;
 
+    for (let x = left + 1; x < right; x++) {
+        if ((x * 13 + y * 7) % 9 === 0) {
+            const grassDetail = this.add.circle(
+                x * tileSize + 16,
+                y * tileSize + 16,
+                2,
+                0x8bcf75,
+                0.65
+            );
+
+            grassDetail.setDepth(y * tileSize + 1);
+        }
+    }
+});
         // Objects that block player movement
         this.obstacles = [];
 
