@@ -1,5 +1,5 @@
 
-import { Scene } from 'phaser';
+import { Scene, Input } from 'phaser';
 
 export class Game extends Scene {
     constructor() {
@@ -201,7 +201,7 @@ const beaconTower = this.add.rectangle(
 );
 
 // Glowing signal crystal
-const beaconCrystal = this.add.triangle(
+this.beaconCrystal = this.add.triangle(
     0, -32,
     0, -13,
     -11, 7,
@@ -212,12 +212,28 @@ const beaconCrystal = this.add.triangle(
 this.beacon.add([
     beaconBase,
     beaconTower,
-    beaconCrystal
+    this.beaconCrystal
 ]);
 
 this.beacon.setDepth(6);
 this.beacon.setVisible(false);
 
+// Beacon interaction prompt
+this.beaconPrompt = this.add.text(
+    0, 0,
+    'Press E to activate',
+    {
+        fontSize: '16px',
+        color: '#ffffff',
+        fontStyle: 'bold',
+        backgroundColor: '#18352b',
+        padding: { x: 8, y: 5 }
+    }
+);
+
+this.beaconPrompt.setOrigin(0.5);
+this.beaconPrompt.setDepth(100);
+this.beaconPrompt.setVisible(false);
 // Camera follow
 this.cameras.main.setBounds(0, 0, 1024, 768);
 this.cameras.main.setZoom(1.35);
@@ -243,6 +259,7 @@ this.playerDirection = 'down';
         // Keyboard controls
         this.cursors = this.input.keyboard.createCursorKeys();
         this.wasd = this.input.keyboard.addKeys('W,A,S,D');
+        this.interactKey = this.input.keyboard.addKey('E');
 
         // Check whether the player is on the island
         this.isInsideIsland = (x, y) => {
@@ -359,6 +376,32 @@ if (this.fragmentCount === 3) {
 
     return true;
 });
-     
+   
+// Beacon proximity detection
+if (this.beacon.visible) {
+    const distanceToBeacon = Math.hypot(
+        this.player.x - this.beacon.x,
+        this.player.y - this.beacon.y
+    );
+
+    this.beaconPrompt
+        .setPosition(this.beacon.x, this.beacon.y - 65)
+        .setVisible(distanceToBeacon < 65);
+        if (
+    distanceToBeacon < 65 &&
+    Input.Keyboard.JustDown(this.interactKey)
+) {
+    this.activateBeacon();
+}
+} else {
+    this.beaconPrompt.setVisible(false);
+}
     }
+    activateBeacon() {
+    this.beaconPrompt.setVisible(false);
+
+    this.beaconCrystal?.setFillStyle(0x00ff66);
+
+    console.log('SIGNAL ACTIVATED!');
+}
 }
