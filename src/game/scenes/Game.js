@@ -520,6 +520,15 @@ this.fragments = this.fragments.filter(fragment => {
         fragment.destroy();
         this.fragmentCount++;
 
+        // Collection feedback
+this.tweens.add({
+    targets: this.fragmentText,
+    scale: 1.2,
+    duration: 120,
+    yoyo: true,
+    ease: 'Sine.easeInOut'
+});
+
         // Fragment collection sound
 this.playTone(660, 0.10);
 
@@ -612,6 +621,16 @@ this.time.delayedCall(260, () => {
 
     // Change crystal colour
     this.beaconCrystal.setFillStyle(0x00ff66);
+
+    // Continuous beacon glow
+this.tweens.add({
+    targets: this.beaconCrystal,
+    alpha: 0.4,
+    duration: 600,
+    yoyo: true,
+    repeat: -1,
+    ease: 'Sine.easeInOut'
+});
 
     // Create energy pulse
     const pulse = this.add.circle(
