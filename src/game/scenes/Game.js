@@ -390,6 +390,52 @@ bubblePositions.forEach(([x, y], index) => {
     });
 });
 
+
+// Drifting ocean clouds
+const cloudPositions = [
+    [160, 100],
+    [820, 120],
+    [120, 680],
+    [900, 690]
+];
+
+cloudPositions.forEach(([x, y], index) => {
+    const cloud = this.add.container(x, y);
+    cloud.setDepth(-6);
+    cloud.setAlpha(0.22);
+
+    // Layered soft cloud shapes
+    const cloudParts = [
+        [-15, 2, 32, 15],
+        [0, -5, 35, 21],
+        [17, 2, 30, 15],
+        [2, 7, 42, 13]
+    ];
+
+    cloudParts.forEach(([offsetX, offsetY, width, height]) => {
+        const part = this.add.ellipse(
+            offsetX,
+            offsetY,
+            width,
+            height,
+            0xeaf8ff
+        );
+
+        cloud.add(part);
+    });
+
+    // Slowly drift horizontally
+    this.tweens.add({
+        targets: cloud,
+        x: x + (index % 2 === 0 ? 45 : -45),
+        duration: 9000 + index * 1500,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+        delay: index * 1200
+    });
+});
+
         // PlayerShadow
 this.playerShadow = this.add.ellipse(
     512, 397,
