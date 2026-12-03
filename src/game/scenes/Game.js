@@ -436,6 +436,61 @@ cloudPositions.forEach(([x, y], index) => {
     });
 });
 
+
+// Flying seagulls — only three
+const seagullPositions = [
+    [100, 260],
+    [900, 380],
+    [520, 75]
+];
+
+seagullPositions.forEach(([x, y], index) => {
+    const bird = this.add.container(x, y);
+    bird.setDepth(-2);
+
+    // Left and right wings
+    const leftWing = this.add.ellipse(
+        -5, 0, 13, 3, 0xffffff
+    );
+
+    const rightWing = this.add.ellipse(
+        5, 0, 13, 3, 0xffffff
+    );
+
+    leftWing.setRotation(-0.3);
+    rightWing.setRotation(0.3);
+
+    // Small bird body
+    const body = this.add.ellipse(
+        0, 1, 7, 3, 0xffffff
+    );
+
+    bird.add([leftWing, rightWing, body]);
+
+    // Flapping wings
+    this.tweens.add({
+        targets: [leftWing, rightWing],
+        scaleY: 1.8,
+        duration: 350 + index * 70,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+        delay: index * 250
+    });
+
+    // Flying movement
+    this.tweens.add({
+        targets: bird,
+        x: x + (index % 2 === 0 ? 65 : -65),
+        y: y - 12,
+        duration: 5000 + index * 1000,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+        delay: index * 500
+    });
+});
+
         // PlayerShadow
 this.playerShadow = this.add.ellipse(
     512, 397,
