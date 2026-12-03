@@ -165,7 +165,52 @@ shape.forEach(([left, right], index) => {
         }
     }
 });
-        // Objects that block player movement
+// Tropical flowers
+shape.forEach(([left, right], index) => {
+    const y = index + 3;
+
+    for (let x = left + 2; x < right - 1; x++) {
+        if ((x * 17 + y * 11) % 19 === 0) {
+            const flowerColors = [
+                0xff6b9d,
+                0xffd166,
+                0xc084fc,
+                0xffffff
+            ];
+
+            const color = flowerColors[(x + y) % flowerColors.length];
+
+            const flowerX = x * tileSize + 16;
+            const flowerY = y * tileSize + 16;
+
+            // Four petals
+            const petalPositions = [
+                [0, -4],
+                [0, 4],
+                [-4, 0],
+                [4, 0]
+            ];
+
+            petalPositions.forEach(([offsetX, offsetY]) => {
+                this.add.circle(
+                    flowerX + offsetX,
+                    flowerY + offsetY,
+                    3,
+                    color
+                ).setDepth(y * tileSize + 2);
+            });
+
+            // Flower center
+            this.add.circle(
+                flowerX,
+                flowerY,
+                2,
+                0xffe66d
+            ).setDepth(y * tileSize + 3);
+        }
+    }
+});   
+// Objects that block player movement
         this.obstacles = [];
 
        const addTree = (gridX, gridY) => {
