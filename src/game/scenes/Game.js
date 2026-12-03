@@ -241,6 +241,15 @@ shape.forEach(([left, right], index) => {
 
     // Depth is based on the tree's base
     tree.setDepth(y);
+    // Gentle palm tree sway
+this.tweens.add({
+    targets: tree,
+    angle: 3,
+    duration: 2200 + gridX * 30,
+    yoyo: true,
+    repeat: -1,
+    ease: 'Sine.easeInOut'
+});
 
     this.obstacles.push({
         x,
