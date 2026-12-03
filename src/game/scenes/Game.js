@@ -165,6 +165,7 @@ shape.forEach(([left, right], index) => {
         }
     }
 });
+
 // Tropical flowers
 shape.forEach(([left, right], index) => {
     const y = index + 3;
@@ -183,6 +184,10 @@ shape.forEach(([left, right], index) => {
             const flowerX = x * tileSize + 16;
             const flowerY = y * tileSize + 16;
 
+            // Create a flower container
+            const flower = this.add.container(flowerX, flowerY);
+            flower.setDepth(y * tileSize + 2);
+
             // Four petals
             const petalPositions = [
                 [0, -4],
@@ -192,24 +197,37 @@ shape.forEach(([left, right], index) => {
             ];
 
             petalPositions.forEach(([offsetX, offsetY]) => {
-                this.add.circle(
-                    flowerX + offsetX,
-                    flowerY + offsetY,
+                const petal = this.add.circle(
+                    offsetX,
+                    offsetY,
                     3,
                     color
-                ).setDepth(y * tileSize + 2);
+                );
+
+                flower.add(petal);
             });
 
             // Flower center
-            this.add.circle(
-                flowerX,
-                flowerY,
-                2,
-                0xffe66d
-            ).setDepth(y * tileSize + 3);
+            const center = this.add.circle(
+                0, 0, 2, 0xffe66d
+            );
+
+            flower.add(center);
+
+            // Gentle swaying animation
+            this.tweens.add({
+                targets: flower,
+                angle: 7,
+                duration: 1400 + (x % 3) * 200,
+                yoyo: true,
+                repeat: -1,
+                ease: 'Sine.easeInOut',
+                delay: (x * 100) % 800
+            });
         }
     }
-});   
+});
+
 // Objects that block player movement
         this.obstacles = [];
 
