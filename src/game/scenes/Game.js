@@ -340,6 +340,56 @@ fishPositions.forEach(([x, y, direction], index) => {
     });
 });
 
+
+// Rising ocean bubbles
+const bubblePositions = [
+    [130, 180],
+    [850, 250],
+    [180, 570],
+    [880, 570],
+    [500, 100],
+    [700, 680]
+];
+
+bubblePositions.forEach(([x, y], index) => {
+    const size = 5 + (index % 3) * 2;
+
+    const bubble = this.add.container(x, y);
+    bubble.setDepth(-3);
+
+    // Transparent bubble body
+    const body = this.add.circle(
+        0, 0, size,
+        0x9be7ff, 0.12
+    );
+
+    body.setStrokeStyle(1.5, 0xc8f5ff, 0.85);
+
+    // Small light reflection
+    const highlight = this.add.ellipse(
+        -size * 0.3,
+        -size * 0.35,
+        size * 0.35,
+        size * 0.2,
+        0xffffff,
+        0.9
+    );
+
+    bubble.add([body, highlight]);
+
+    // Slowly float upwards
+    this.tweens.add({
+        targets: bubble,
+        y: y - 35 - index * 5,
+        alpha: 0.15,
+        duration: 2500 + index * 350,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+        delay: index * 400
+    });
+});
+
         // PlayerShadow
 this.playerShadow = this.add.ellipse(
     512, 397,
