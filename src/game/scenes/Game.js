@@ -287,45 +287,56 @@ this.tweens.add({
         addRock(13, 17, 'rock');
         addRock(19, 17, 'bush');
 
-  // Floating ocean particles
-const oceanParticlePositions = [
-    [40, 40],
-    [250, 35],
-    [480, 30],
-    [750, 35],
-    [980, 50],
-
-    [35, 200],
-    [35, 400],
-    [35, 600],
-
-    [990, 200],
-    [990, 420],
-    [990, 620],
-
-    [180, 740],
-    [400, 745],
-    [650, 745],
-    [850, 735]
+  
+// Swimming ocean fish
+const fishPositions = [
+    [75, 130, 1],
+    [930, 170, -1],
+    [85, 650, 1],
+    [940, 630, -1],
+    [500, 65, 1]
 ];
 
-oceanParticlePositions.forEach(([x, y]) => {
-    const particle = this.add.circle(
-        x, y, 3, 0x00ffff, 0.85
+fishPositions.forEach(([x, y, direction], index) => {
+    const fishColor = index % 2 === 0
+        ? 0xffc857
+        : 0x66d9ef;
+
+    const fish = this.add.container(x, y);
+    fish.setDepth(-4);
+    fish.setScale(direction, 1);
+
+    // Fish body
+    const body = this.add.ellipse(
+        0, 0, 20, 10, fishColor
     );
 
-    particle.setDepth(-5);
+    // Fish tail
+    const tail = this.add.triangle(
+        -11, 0,
+        0, -6,
+        0, 6,
+        -9, 0,
+        fishColor
+    );
 
+    // Fish eye
+    const eye = this.add.circle(
+        6, -1, 1.5, 0x17202a
+    );
+
+    fish.add([tail, body, eye]);
+
+    // Swimming movement
     this.tweens.add({
-        targets: particle,
-        y: y - 10,
-        alpha: 0.25,
-        scale: 1.5,
-        duration: 1800 + Math.random() * 1000,
+        targets: fish,
+        x: x + direction * 35,
+        y: y - 8,
+        duration: 3000 + index * 400,
         yoyo: true,
         repeat: -1,
         ease: 'Sine.easeInOut',
-        delay: Math.random() * 1000
+        delay: index * 350
     });
 });
 
