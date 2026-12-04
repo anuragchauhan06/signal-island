@@ -1,5 +1,6 @@
 
 import { Scene, Input } from 'phaser';
+import { LEVELS } from '../levels/levelData';
 
 export class Game extends Scene {
     constructor() {
@@ -28,7 +29,9 @@ export class Game extends Scene {
     }
 
     create() {
-        const tileSize = 32;
+       const level = LEVELS.level1;
+
+const tileSize = level.world.tileSize;
         // Player animations
 const directions = ['down', 'left', 'right', 'up'];
 // Audio system
@@ -60,25 +63,7 @@ this.water.setDepth(-10)
         .setTileScale(2);
 
         // Island shape: left and right tile boundaries per row
-        const shape = [
-            [14, 17],
-            [11, 20],
-            [9, 22],
-            [8, 23],
-            [7, 24],
-            [6, 25],
-            [6, 25],
-            [5, 26],
-            [5, 26],
-            [5, 26],
-            [6, 25],
-            [6, 25],
-            [7, 24],
-            [8, 23],
-            [9, 22],
-            [11, 20],
-            [14, 17]
-        ];
+      const shape = level.shape;
 
         this.islandRows = Array(24).fill(null);
 
@@ -277,15 +262,13 @@ this.tweens.add({
 };
 
         // Place trees and rocks
-        addTree(11, 8);
-        addTree(21, 9);
-        addTree(10, 15);
-        addTree(22, 14);
+      level.trees.forEach(([x, y]) => {
+    addTree(x, y);
+});
 
-        addRock(15, 7, 'rock');
-        addRock(19, 13, 'mossyRock');
-        addRock(13, 17, 'rock');
-        addRock(19, 17, 'bush');
+level.rocks.forEach(([x, y, key]) => {
+    addRock(x, y, key);
+});
 
   
 // Swimming ocean fish
@@ -511,11 +494,7 @@ this.fragments = [];
 this.fragmentCount = 0;
 this.beaconActivated = false;
 
-const fragmentPositions = [
-    [8, 10],
-    [24, 11],
-    [18, 5]
-];
+const fragmentPositions = level.fragments;
 
 fragmentPositions.forEach(([gridX, gridY]) => {
     const x = gridX * tileSize + 16;
@@ -531,8 +510,8 @@ fragmentPositions.forEach(([gridX, gridY]) => {
     this.fragments.push(fragment);
 });
 // Signal beacon
-const beaconX = 16 * tileSize + 16;
-const beaconY = 15 * tileSize + 16;
+const beaconX = level.beacon.gridX * tileSize + 16;
+const beaconY = level.beacon.gridY * tileSize + 16;
 
 this.beacon = this.add.container(beaconX, beaconY);
 
