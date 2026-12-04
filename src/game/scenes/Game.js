@@ -2,6 +2,7 @@
 import { Scene, Input } from 'phaser';
 import { LEVELS } from '../levels/levelData';
 import { IslandBuilder } from '../world/IslandBuilder';
+import { LevelSelectUI } from '../ui/LevelSelectUI';
 
 export class Game extends Scene {
     constructor() {
@@ -523,6 +524,16 @@ this.startPrompt = this.add.text(
         fontStyle: 'bold'
     }
 ).setOrigin(0.5).setScrollFactor(0).setDepth(3001);
+
+// Show level selection on initial game launch
+if (!data.startImmediately) {
+    LevelSelectUI.showSelection(this, (selectedLevel) => {
+        this.scene.restart({
+            levelKey: selectedLevel,
+            startImmediately: true
+        });
+    });
+}
 }
 
     update(time, delta) {
@@ -700,6 +711,14 @@ this.player.setDepth(this.player.y);
 
     activateBeacon() {
     this.beaconActivated = true;
+
+    // Unlock the next level after completing this level
+if (this.currentLevel.nextLevel) {
+    localStorage.setItem(
+        'signalIslandLevel2Unlocked',
+        'true'
+    );
+}
     // Beacon activation sound
 this.playTone(523, 0.18);
 
