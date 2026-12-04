@@ -2,6 +2,7 @@
 export const LEVELS = {
     level1: {
         name: 'Signal Island',
+        nextLevel: 'level2',
 
         world: {
             width: 1024,
@@ -55,9 +56,10 @@ export const LEVELS = {
             gridY: 15
         }
     },
-    
+
         level2: {
         name: 'Whispering Cove',
+        nextLevel: null,
 
         world: {
             width: 1024,

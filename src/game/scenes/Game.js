@@ -29,8 +29,15 @@ export class Game extends Scene {
         this.load.image('player', 'player/islander_explorer.png');
     }
 
-    create() {
-       const level = LEVELS.level1;
+   create(data = {}) {
+    const levelKey = data.levelKey && LEVELS[data.levelKey]
+        ? data.levelKey
+        : 'level1';
+
+    const level = LEVELS[levelKey];
+
+    this.currentLevelKey = levelKey;
+    this.currentLevel = level;
 
 const tileSize = level.world.tileSize;
 
@@ -431,7 +438,7 @@ this.restartKey = this.input.keyboard.addKey('R');
         };
 
         // Game title
-        this.add.text(20, 20, 'SIGNAL ISLAND', {
+        this.add.text(20, 20, level.name.toUpperCase(), {
             fontSize: '24px',
             color: '#ffffff',
             fontStyle: 'bold',
@@ -488,7 +495,7 @@ this.startOverlay
 
 this.startTitle = this.add.text(
     512, 250,
-    'SIGNAL ISLAND',
+    level.name.toUpperCase(),
     {
         fontSize: '56px',
         color: '#00ffff',
@@ -535,12 +542,15 @@ this.startPrompt = this.add.text(
 
     return;
 }
-// Restart after mission completion
+// Restart the game from Level 1
 if (
     this.beaconActivated &&
     Input.Keyboard.JustDown(this.restartKey)
 ) {
-    this.scene.restart();
+    this.scene.restart({
+        levelKey: 'level1'
+    });
+
     return;
 }
         let vx = 0;
@@ -736,10 +746,33 @@ this.tweens.add({
         onComplete: () => pulse.destroy()
     });
 
-    // Show completion message
-    this.completionText.setVisible(true);
-    this.restartText.setVisible(true);
+    // Show level completion message
+this.completionText.setText(
+    this.currentLevel.nextLevel
+        ? `Signal Island COMPLETE!`
+        : 'ALL SIGNALS RESTORED!'
+);
 
+this.restartText.setVisible(true);
+
+if (this.currentLevel.nextLevel) {
+    this.restartText.setText('NEXT LEVEL LOADING...');
+} else {
+    this.restartText.setText('PRESS R TO PLAY AGAIN');
+}
+
+this.completionText.setVisible(true);
+
+// Automatically load the next level
+if (this.currentLevel.nextLevel) {
+    const nextLevelKey = this.currentLevel.nextLevel;
+
+    this.time.delayedCall(2500, () => {
+        this.scene.restart({
+            levelKey: nextLevelKey
+        });
+    });
+}
     this.tweens.add({
         targets: this.completionText,
         alpha: 1,
