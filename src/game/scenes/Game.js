@@ -3,6 +3,7 @@ import { Scene, Input } from 'phaser';
 import { LEVELS } from '../levels/levelData';
 import { IslandBuilder } from '../world/IslandBuilder';
 import { LevelSelectUI } from '../ui/LevelSelectUI';
+import { PlayerSystem } from '../systems/Player';
 
 export class Game extends Scene {
     constructor() {
@@ -50,25 +51,12 @@ const {
 
 this.islandRows = islandRows;
 this.obstacles = obstacles;
-        // Player animations
-const directions = ['down', 'left', 'right', 'up'];
+       
 // Audio system
 const AudioContextClass =
     window.AudioContext || window.webkitAudioContext;
 
 this.audioContext = new AudioContextClass();
-
-directions.forEach((direction, row) => {
-    this.anims.create({
-        key: `walk-${direction}`,
-        frames: this.anims.generateFrameNumbers('player', {
-            start: row * 5,
-            end: row * 5 + 4
-        }),
-        frameRate: 8,
-        repeat: -1
-    });
-});
 
         // Ocean background
        this.water = this.add.tileSprite(
@@ -283,20 +271,8 @@ seagullPositions.forEach(([x, y], index) => {
     });
 });
 
-        // PlayerShadow
-this.playerShadow = this.add.ellipse(
-    512, 397,
-    22, 10,
-    0x000000,
-    0.3
-);
-
-this.playerShadow.setDepth(9);
-
-// Player
-this.player = this.add.image(512, 384, 'player');
-this.player.setScale(2);
-this.player.setDepth(10);
+     // Create player
+PlayerSystem.create(this);
 
 // Energy fragments
 this.fragments = [];
@@ -570,41 +546,9 @@ if (
 this.water.tilePositionX += 0.015 * delta;
 this.water.tilePositionY += 0.005 * delta;
 
-        if (this.cursors.left.isDown || this.wasd.A.isDown) {
-            vx = -1;
-        } else if (this.cursors.right.isDown || this.wasd.D.isDown) {
-            vx = 1;
-        }
+       // Update player movement and depth
+PlayerSystem.update(this, delta);
 
-        if (this.cursors.up.isDown || this.wasd.W.isDown) {
-            vy = -1;
-        } else if (this.cursors.down.isDown || this.wasd.S.isDown) {
-            vy = 1;
-        }
-
-        // Normalize diagonal movement
-        const length = Math.hypot(vx, vy);
-
-        if (length > 0) {
-            vx /= length;
-            vy /= length;
-        }
-
-        const movement = this.speed * delta / 1000;
-
-        // Horizontal movement and collision
-        const nextX = this.player.x + vx * movement;
-
-        if (!this.isBlocked(nextX, this.player.y)) {
-            this.player.x = nextX;
-        }
-
-        // Vertical movement and collision
-        const nextY = this.player.y + vy * movement;
-
-        if (!this.isBlocked(this.player.x, nextY)) {
-            this.player.y = nextY;
-        }
         // Collect energy fragments
 this.fragments = this.fragments.filter(fragment => {
     const distance = Math.hypot(
@@ -668,14 +612,6 @@ if (this.beacon.visible && !this.beaconActivated) {
 } else {
     this.beaconPrompt.setVisible(false);
 }
-// Follow player with shadow
-this.playerShadow.setPosition(
-    this.player.x,
-    this.player.y + 13
-);
-
-this.playerShadow.setDepth(this.player.y - 1);
-this.player.setDepth(this.player.y);
     }
 
     playTone(frequency, duration, type = 'sine', volume = 0.12) {
