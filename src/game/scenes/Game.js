@@ -1,6 +1,7 @@
 
 import { Scene, Input } from 'phaser';
 import { LEVELS } from '../levels/levelData';
+import { IslandBuilder } from '../world/IslandBuilder';
 
 export class Game extends Scene {
     constructor() {
@@ -32,6 +33,15 @@ export class Game extends Scene {
        const level = LEVELS.level1;
 
 const tileSize = level.world.tileSize;
+
+// Build the current island
+const {
+    islandRows,
+    obstacles
+} = IslandBuilder.build(this, level);
+
+this.islandRows = islandRows;
+this.obstacles = obstacles;
         // Player animations
 const directions = ['down', 'left', 'right', 'up'];
 // Audio system
@@ -61,215 +71,6 @@ directions.forEach((direction, row) => {
 
 this.water.setDepth(-10)
         .setTileScale(2);
-
-        // Island shape: left and right tile boundaries per row
-      const shape = level.shape;
-
-        this.islandRows = Array(24).fill(null);
-
-        // Draw sandy island
-        shape.forEach(([left, right], index) => {
-            const y = index + 3;
-
-            this.islandRows[y] = [left, right];
-
-            for (let x = left; x <= right; x++) {
-                this.add.image(
-                    x * tileSize,
-                    y * tileSize,
-                    'sand'
-                )
-                .setOrigin(0)
-                .setDisplaySize(tileSize, tileSize);
-            }
-        });
-
-// Beach decorations: shells and tiny stones
-shape.forEach(([left, right], index) => {
-    const y = index + 3;
-
-    // Only decorate the sandy edge tiles
-    const beachTiles = [...new Set([left, right])];
-
-    beachTiles.forEach((x) => {
-        if ((x * 11 + y * 5) % 3 === 0) {
-            const isShell = (x + y) % 2 === 0;
-
-            const decoration = isShell
-                ? this.add.ellipse(
-                    x * tileSize + 16,
-                    y * tileSize + 16,
-                    7, 4,
-                    0xffd6a0
-                )
-                : this.add.circle(
-                    x * tileSize + 16,
-                    y * tileSize + 16,
-                    2,
-                    0xb0a69a
-                );
-
-            decoration.setDepth(y * tileSize + 2);
-        }
-    });
-});
-
-        // Draw grass inside the sandy border
-        shape.forEach(([left, right], index) => {
-            const y = index + 3;
-
-            for (let x = left + 1; x < right; x++) {
-                const tile = (x * 7 + y * 3) % 17 === 0
-                    ? 'grass2'
-                    : 'grass';
-
-                this.add.image(
-                    x * tileSize,
-                    y * tileSize,
-                    tile
-                )
-                .setOrigin(0)
-                .setDisplaySize(tileSize, tileSize);
-            }
-        });
-// Decorative grass details
-shape.forEach(([left, right], index) => {
-    const y = index + 3;
-
-    for (let x = left + 1; x < right; x++) {
-        if ((x * 13 + y * 7) % 9 === 0) {
-            const grassDetail = this.add.circle(
-                x * tileSize + 16,
-                y * tileSize + 16,
-                2,
-                0x8bcf75,
-                0.65
-            );
-
-            grassDetail.setDepth(y * tileSize + 1);
-        }
-    }
-});
-
-// Tropical flowers
-shape.forEach(([left, right], index) => {
-    const y = index + 3;
-
-    for (let x = left + 2; x < right - 1; x++) {
-        if ((x * 17 + y * 11) % 19 === 0) {
-            const flowerColors = [
-                0xff6b9d,
-                0xffd166,
-                0xc084fc,
-                0xffffff
-            ];
-
-            const color = flowerColors[(x + y) % flowerColors.length];
-
-            const flowerX = x * tileSize + 16;
-            const flowerY = y * tileSize + 16;
-
-            // Create a flower container
-            const flower = this.add.container(flowerX, flowerY);
-            flower.setDepth(y * tileSize + 2);
-
-            // Four petals
-            const petalPositions = [
-                [0, -4],
-                [0, 4],
-                [-4, 0],
-                [4, 0]
-            ];
-
-            petalPositions.forEach(([offsetX, offsetY]) => {
-                const petal = this.add.circle(
-                    offsetX,
-                    offsetY,
-                    3,
-                    color
-                );
-
-                flower.add(petal);
-            });
-
-            // Flower center
-            const center = this.add.circle(
-                0, 0, 2, 0xffe66d
-            );
-
-            flower.add(center);
-
-            // Gentle swaying animation
-            this.tweens.add({
-                targets: flower,
-                angle: 7,
-                duration: 1400 + (x % 3) * 200,
-                yoyo: true,
-                repeat: -1,
-                ease: 'Sine.easeInOut',
-                delay: (x * 100) % 800
-            });
-        }
-    }
-});
-
-// Objects that block player movement
-        this.obstacles = [];
-
-       const addTree = (gridX, gridY) => {
-    const x = gridX * tileSize + 16;
-    const y = gridY * tileSize + 30;
-
-    const tree = this.add.image(x, y, 'palm')
-        .setOrigin(0.5, 1)
-        .setScale(3);
-
-    // Depth is based on the tree's base
-    tree.setDepth(y);
-    // Gentle palm tree sway
-this.tweens.add({
-    targets: tree,
-    angle: 3,
-    duration: 2200 + gridX * 30,
-    yoyo: true,
-    repeat: -1,
-    ease: 'Sine.easeInOut'
-});
-
-    this.obstacles.push({
-        x,
-        y: y - 8,
-        width: 22,
-        height: 14
-    });
-};
-
-       const addRock = (gridX, gridY, key) => {
-    const x = gridX * tileSize + 16;
-    const y = gridY * tileSize + 16;
-
-    const rock = this.add.image(x, y, key)
-        .setScale(2);
-
-    rock.setDepth(y + 10);
-
-    this.obstacles.push({
-        x,
-        y,
-        width: 24,
-        height: 20
-    });
-};
-
-        // Place trees and rocks
-      level.trees.forEach(([x, y]) => {
-    addTree(x, y);
-});
-
-level.rocks.forEach(([x, y, key]) => {
-    addRock(x, y, key);
-});
-
   
 // Swimming ocean fish
 const fishPositions = [
