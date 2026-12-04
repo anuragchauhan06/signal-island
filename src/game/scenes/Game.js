@@ -2,8 +2,10 @@
 import { Scene, Input } from 'phaser';
 import { LEVELS } from '../levels/levelData';
 import { IslandBuilder } from '../world/IslandBuilder';
-import { LevelSelectUI } from '../ui/LevelSelectUI';import { ObjectiveSystem } from '../systems/ObjectiveSystem';
+import { LevelSelectUI } from '../ui/LevelSelectUI';
+import { ObjectiveSystem } from '../systems/ObjectiveSystem';
 import { PlayerSystem } from '../systems/Player';
+import { AudioSystem } from '../systems/AudioSystem';
 
 
 export class Game extends Scene {
@@ -54,10 +56,7 @@ this.islandRows = islandRows;
 this.obstacles = obstacles;
        
 // Audio system
-const AudioContextClass =
-    window.AudioContext || window.webkitAudioContext;
-
-this.audioContext = new AudioContextClass();
+AudioSystem.create(this);
 
         // Ocean background
        this.water = this.add.tileSprite(
@@ -484,35 +483,4 @@ PlayerSystem.update(this, delta);
 // Update objectives
 ObjectiveSystem.update(this);
     }
-
-    playTone(frequency, duration, type = 'sine', volume = 0.12) {
-    const context = this.audioContext;
-
-    if (!context) return;
-
-    if (context.state === 'suspended') {
-        context.resume();
-    }
-
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-
-    oscillator.type = type;
-    oscillator.frequency.setValueAtTime(
-        frequency,
-        context.currentTime
-    );
-
-    gain.gain.setValueAtTime(volume, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        context.currentTime + duration
-    );
-
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-
-    oscillator.start();
-    oscillator.stop(context.currentTime + duration);
-}
 }
