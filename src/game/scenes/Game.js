@@ -2,8 +2,9 @@
 import { Scene, Input } from 'phaser';
 import { LEVELS } from '../levels/levelData';
 import { IslandBuilder } from '../world/IslandBuilder';
-import { LevelSelectUI } from '../ui/LevelSelectUI';
+import { LevelSelectUI } from '../ui/LevelSelectUI';import { ObjectiveSystem } from '../systems/ObjectiveSystem';
 import { PlayerSystem } from '../systems/Player';
+
 
 export class Game extends Scene {
     constructor() {
@@ -274,76 +275,9 @@ seagullPositions.forEach(([x, y], index) => {
      // Create player
 PlayerSystem.create(this);
 
-// Energy fragments
-this.fragments = [];
-this.fragmentCount = 0;
-this.beaconActivated = false;
+// Create objective system
+ObjectiveSystem.create(this, level, tileSize);
 
-const fragmentPositions = level.fragments;
-
-fragmentPositions.forEach(([gridX, gridY]) => {
-    const x = gridX * tileSize + 16;
-    const y = gridY * tileSize + 16;
-
-    const fragment = this.add.star(
-        x, y, 5, 5, 11, 0x00ffff
-    );
-
-    fragment.setDepth(5);
-    fragment.setStrokeStyle(2, 0xffffff);
-
-    this.fragments.push(fragment);
-});
-// Signal beacon
-const beaconX = level.beacon.gridX * tileSize + 16;
-const beaconY = level.beacon.gridY * tileSize + 16;
-
-this.beacon = this.add.container(beaconX, beaconY);
-
-// Stone base
-const beaconBase = this.add.ellipse(
-    0, 8, 42, 16, 0x263238
-);
-
-// Beacon tower
-const beaconTower = this.add.rectangle(
-    0, -7, 20, 34, 0x78909c
-);
-
-// Glowing signal crystal
-this.beaconCrystal = this.add.triangle(
-    0, -32,
-    0, -13,
-    -11, 7,
-    11, 7,
-    0x00ffff
-);
-
-this.beacon.add([
-    beaconBase,
-    beaconTower,
-    this.beaconCrystal
-]);
-
-this.beacon.setDepth(6);
-this.beacon.setVisible(false);
-
-// Beacon interaction prompt
-this.beaconPrompt = this.add.text(
-    0, 0,
-    'Press E to activate',
-    {
-        fontSize: '16px',
-        color: '#ffffff',
-        fontStyle: 'bold',
-        backgroundColor: '#18352b',
-        padding: { x: 8, y: 5 }
-    }
-);
-
-this.beaconPrompt.setOrigin(0.5);
-this.beaconPrompt.setDepth(100);
-this.beaconPrompt.setVisible(false);
 // Camera follow
 this.cameras.main.setBounds(0, 0, 1024, 768);
 this.cameras.main.setZoom(1.35);
@@ -540,78 +474,15 @@ if (
 
     return;
 }
-        let vx = 0;
-        let vy = 0;
+    
         // Gentle ocean movement
 this.water.tilePositionX += 0.015 * delta;
 this.water.tilePositionY += 0.005 * delta;
 
        // Update player movement and depth
 PlayerSystem.update(this, delta);
-
-        // Collect energy fragments
-this.fragments = this.fragments.filter(fragment => {
-    const distance = Math.hypot(
-    this.player.x - fragment.x,
-    this.player.y - fragment.y
-);
-
-    if (distance < 20) {
-        fragment.destroy();
-        this.fragmentCount++;
-
-        // Collection feedback
-this.tweens.add({
-    targets: this.fragmentText,
-    scale: 1.2,
-    duration: 120,
-    yoyo: true,
-    ease: 'Sine.easeInOut'
-});
-
-        // Fragment collection sound
-this.playTone(660, 0.10);
-
-this.time.delayedCall(90, () => {
-    this.playTone(990, 0.12);
-});
-
-        this.fragmentText.setText(
-    `Energy: ${this.fragmentCount}/3`
-);
-if (this.fragmentCount === 3) {
-    this.beacon.setVisible(true);
-}
-
-        console.log(
-            `Energy fragments: ${this.fragmentCount}/3`
-        );
-
-        return false;
-    }
-
-    return true;
-});
-   
-// Beacon proximity detection
-if (this.beacon.visible && !this.beaconActivated) {
-    const distanceToBeacon = Math.hypot(
-        this.player.x - this.beacon.x,
-        this.player.y - this.beacon.y
-    );
-
-    this.beaconPrompt
-        .setPosition(this.beacon.x, this.beacon.y - 65)
-        .setVisible(distanceToBeacon < 65);
-        if (
-    distanceToBeacon < 65 &&
-    Input.Keyboard.JustDown(this.interactKey)
-) {
-    this.activateBeacon();
-}
-} else {
-    this.beaconPrompt.setVisible(false);
-}
+// Update objectives
+ObjectiveSystem.update(this);
     }
 
     playTone(frequency, duration, type = 'sine', volume = 0.12) {
@@ -643,98 +514,5 @@ if (this.beacon.visible && !this.beaconActivated) {
 
     oscillator.start();
     oscillator.stop(context.currentTime + duration);
-}
-
-    activateBeacon() {
-    this.beaconActivated = true;
-
-    // Unlock the next level after completing this level
-if (this.currentLevel.nextLevel) {
-    localStorage.setItem(
-        'signalIslandLevel2Unlocked',
-        'true'
-    );
-}
-    // Beacon activation sound
-this.playTone(523, 0.18);
-
-this.time.delayedCall(130, () => {
-    this.playTone(659, 0.18);
-});
-
-this.time.delayedCall(260, () => {
-    this.playTone(784, 0.30);
-});
-    this.beaconPrompt.setVisible(false);
-
-    // Change crystal colour
-    this.beaconCrystal.setFillStyle(0x00ff66);
-
-    // Continuous beacon glow
-this.tweens.add({
-    targets: this.beaconCrystal,
-    alpha: 0.4,
-    duration: 600,
-    yoyo: true,
-    repeat: -1,
-    ease: 'Sine.easeInOut'
-});
-
-    // Create energy pulse
-    const pulse = this.add.circle(
-        this.beacon.x,
-        this.beacon.y,
-        12,
-        0x00ffff,
-        0.5
-    );
-
-    pulse.setStrokeStyle(3, 0xffffff);
-    pulse.setDepth(7);
-
-    this.tweens.add({
-        targets: pulse,
-        scale: 10,
-        alpha: 0,
-        duration: 1000,
-        ease: 'Cubic.easeOut',
-        onComplete: () => pulse.destroy()
-    });
-
-    // Show level completion message
-this.completionText.setText(
-    this.currentLevel.nextLevel
-        ? `Signal Island COMPLETE!`
-        : 'ALL SIGNALS RESTORED!'
-);
-
-this.restartText.setVisible(true);
-
-if (this.currentLevel.nextLevel) {
-    this.restartText.setText('NEXT LEVEL LOADING...');
-} else {
-    this.restartText.setText('PRESS R TO PLAY AGAIN');
-}
-
-this.completionText.setVisible(true);
-
-// Automatically load the next level
-if (this.currentLevel.nextLevel) {
-    const nextLevelKey = this.currentLevel.nextLevel;
-
-    this.time.delayedCall(2500, () => {
-        this.scene.restart({
-            levelKey: nextLevelKey
-        });
-    });
-}
-    this.tweens.add({
-        targets: this.completionText,
-        alpha: 1,
-        duration: 700,
-        ease: 'Power2'
-    });
-
-    console.log('SIGNAL ACTIVATED!');
 }
 }
