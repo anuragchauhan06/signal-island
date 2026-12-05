@@ -68,6 +68,9 @@ scene.sprintDustTimer = scene.time.addEvent({
 });
         // Player facing direction
 scene.playerFacing = 'down';
+scene.footstepTimer = 0;
+scene.walkFootstepInterval = 380;
+scene.sprintFootstepInterval = 230;
     }
 
     static update(scene, delta) {
@@ -154,6 +157,29 @@ const currentSpeed = isSprinting
     : scene.speed;
 
 const movement = currentSpeed * delta / 1000;
+// Procedural footstep sounds
+if (length > 0) {
+    scene.footstepTimer += delta;
+
+    const footstepInterval = isSprinting
+        ? scene.sprintFootstepInterval
+        : scene.walkFootstepInterval;
+
+    if (scene.footstepTimer >= footstepInterval) {
+        scene.footstepTimer = 0;
+
+        if (scene.playTone) {
+            scene.playTone(
+                isSprinting ? 125 : 95,
+                0.055,
+                'triangle',
+                0.035
+            );
+        }
+    }
+} else {
+    scene.footstepTimer = 0;
+}
         // Horizontal collision
         const nextX = scene.player.x + vx * movement;
 
