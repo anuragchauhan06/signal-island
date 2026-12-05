@@ -22,6 +22,8 @@ export class PlayerSystem {
 
         // Movement speed
         scene.speed = 220;
+        // Player facing direction
+scene.playerFacing = 'down';
     }
 
     static update(scene, delta) {
@@ -52,6 +54,23 @@ export class PlayerSystem {
         ) {
             vy = 1;
         }
+
+        // Track player facing direction
+if (vx < 0) {
+    scene.playerFacing = 'left';
+} else if (vx > 0) {
+    scene.playerFacing = 'right';
+} else if (vy < 0) {
+    scene.playerFacing = 'up';
+} else if (vy > 0) {
+    scene.playerFacing = 'down';
+}
+// Visually turn player left and right
+if (vx < 0) {
+    scene.player.setFlipX(true);
+} else if (vx > 0) {
+    scene.player.setFlipX(false);
+}
 
         // Normalize diagonal movement
         const length = Math.hypot(vx, vy);
