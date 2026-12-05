@@ -6,7 +6,7 @@ import { LevelSelectUI } from '../ui/LevelSelectUI';
 import { ObjectiveSystem } from '../systems/ObjectiveSystem';
 import { PlayerSystem } from '../systems/Player';
 import { AudioSystem } from '../systems/AudioSystem';
-
+import { StaminaUI } from '../ui/StaminaUI';
 
 export class Game extends Scene {
     constructor() {
@@ -273,6 +273,7 @@ seagullPositions.forEach(([x, y], index) => {
 
      // Create player
 PlayerSystem.create(this);
+StaminaUI.create(this);
 
 // Create objective system
 ObjectiveSystem.create(this, level, tileSize);
@@ -480,6 +481,7 @@ this.water.tilePositionY += 0.005 * delta;
 
        // Update player movement and depth
 PlayerSystem.update(this, delta);
+StaminaUI.update(this);
 // Update objectives
 ObjectiveSystem.update(this);
     }
