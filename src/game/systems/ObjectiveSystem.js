@@ -176,7 +176,19 @@ scene.tweens.add({
 
     static activateBeacon(scene) {
         scene.beaconActivated = true;
-
+// Camera feedback
+scene.cameras.main.shake(250, 0.003);
+// Brief cyan screen flash
+scene.cameras.main.flash(
+    300,
+    0,
+    255,
+    255,
+    false,
+    (camera, progress) => {
+        // Flash fades automatically
+    }
+);
         // Unlock the next level
         if (scene.currentLevel.nextLevel) {
             localStorage.setItem(
