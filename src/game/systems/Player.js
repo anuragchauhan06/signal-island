@@ -22,6 +22,9 @@ export class PlayerSystem {
 
         // Movement speed
         scene.speed = 220;
+        // Sprint controls
+scene.sprintKey = scene.input.keyboard.addKey('SHIFT');
+scene.sprintMultiplier = 1.6;
         // Player facing direction
 scene.playerFacing = 'down';
     }
@@ -80,8 +83,12 @@ if (vx < 0) {
             vy /= length;
         }
 
-        const movement = scene.speed * delta / 1000;
+       // Sprint when Shift is held
+const currentSpeed = scene.sprintKey.isDown
+    ? scene.speed * scene.sprintMultiplier
+    : scene.speed;
 
+const movement = currentSpeed * delta / 1000;
         // Horizontal collision
         const nextX = scene.player.x + vx * movement;
 
