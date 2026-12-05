@@ -38,14 +38,27 @@ export class StaminaUI {
     }
 
     static update(scene) {
-        const percentage = Math.max(
-            0,
-            Math.min(
-                1,
-                scene.sprintStamina / scene.maxSprintStamina
-            )
-        );
+    const percentage = Math.max(
+        0,
+        Math.min(
+            1,
+            scene.sprintStamina / scene.maxSprintStamina
+        )
+    );
 
-        scene.staminaBarFill.width = 180 * percentage;
+    // Update stamina bar width
+    scene.staminaBarFill.width = 180 * percentage;
+
+    // Dynamic stamina warning colors
+    if (percentage <= 0.1) {
+        // Critical: red
+        scene.staminaBarFill.setFillStyle(0xff3333);
+    } else if (percentage <= 0.2) {
+        // Low: orange
+        scene.staminaBarFill.setFillStyle(0xffa500);
+    } else {
+        // Normal: green
+        scene.staminaBarFill.setFillStyle(0x42d66b);
     }
+}
 }
