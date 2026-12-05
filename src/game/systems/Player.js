@@ -25,6 +25,11 @@ export class PlayerSystem {
         // Sprint controls
 scene.sprintKey = scene.input.keyboard.addKey('SHIFT');
 scene.sprintMultiplier = 1.6;
+// Sprint stamina
+scene.sprintStamina = 100;
+scene.maxSprintStamina = 100;
+scene.staminaDrain = 35;
+scene.staminaRegen = 25;
         // Player facing direction
 scene.playerFacing = 'down';
     }
@@ -83,8 +88,25 @@ if (vx < 0) {
             vy /= length;
         }
 
-       // Sprint when Shift is held
-const currentSpeed = scene.sprintKey.isDown
+      // Sprint stamina management
+const isSprinting =
+    scene.sprintKey.isDown &&
+    length > 0 &&
+    scene.sprintStamina > 0;
+
+if (isSprinting) {
+    scene.sprintStamina -= scene.staminaDrain * delta / 1000;
+} else {
+    scene.sprintStamina += scene.staminaRegen * delta / 1000;
+}
+
+scene.sprintStamina = Math.max(
+    0,
+    Math.min(scene.maxSprintStamina, scene.sprintStamina)
+);
+
+// Calculate movement speed
+const currentSpeed = isSprinting
     ? scene.speed * scene.sprintMultiplier
     : scene.speed;
 
