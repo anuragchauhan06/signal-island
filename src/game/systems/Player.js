@@ -30,6 +30,42 @@ scene.sprintStamina = 100;
 scene.maxSprintStamina = 100;
 scene.staminaDrain = 35;
 scene.staminaRegen = 25;
+// Sprint dust particle timer
+scene.sprintDustTimer = scene.time.addEvent({
+    delay: 120,
+    loop: true,
+    callback: () => {
+        if (!scene.isSprinting) return;
+
+        const offsets = {
+            left: { x: 10, y: 8 },
+            right: { x: -10, y: 8 },
+            up: { x: 0, y: 18 },
+            down: { x: 0, y: -5 }
+        };
+
+        const offset = offsets[scene.playerFacing] || offsets.down;
+
+        const dust = scene.add.circle(
+            scene.player.x + offset.x,
+            scene.player.y + offset.y,
+            3,
+            0xe8d5ad,
+            0.7
+        );
+
+        dust.setDepth(scene.player.y - 2);
+
+        scene.tweens.add({
+            targets: dust,
+            y: dust.y + 8,
+            alpha: 0,
+            scale: 1.8,
+            duration: 350,
+            onComplete: () => dust.destroy()
+        });
+    }
+});
         // Player facing direction
 scene.playerFacing = 'down';
     }
@@ -93,6 +129,7 @@ const isSprinting =
     scene.sprintKey.isDown &&
     length > 0 &&
     scene.sprintStamina > 0;
+    scene.isSprinting = isSprinting;
     // Sprint visual effect
 if (isSprinting) {
     scene.player.setTint(0x9effff);
