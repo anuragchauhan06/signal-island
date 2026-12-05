@@ -84,6 +84,32 @@ export class ObjectiveSystem {
             if (distance < 20) {
                 fragment.destroy();
                 scene.fragmentCount++;
+                // Floating collection feedback
+const pickupText = scene.add.text(
+    fragment.x,
+    fragment.y - 20,
+    '+1 ENERGY',
+    {
+        fontSize: '16px',
+        color: '#00ffff',
+        fontStyle: 'bold',
+        stroke: '#000000',
+        strokeThickness: 4
+    }
+);
+
+pickupText
+    .setOrigin(0.5)
+    .setDepth(scene.player.y + 50);
+
+scene.tweens.add({
+    targets: pickupText,
+    y: pickupText.y - 45,
+    alpha: 0,
+    duration: 800,
+    ease: 'Power2',
+    onComplete: () => pickupText.destroy()
+});
 
                 // Collection feedback
                 scene.tweens.add({
