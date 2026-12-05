@@ -93,6 +93,12 @@ const isSprinting =
     scene.sprintKey.isDown &&
     length > 0 &&
     scene.sprintStamina > 0;
+    // Sprint visual effect
+if (isSprinting) {
+    scene.player.setTint(0x9effff);
+} else {
+    scene.player.clearTint();
+}
 
 if (isSprinting) {
     scene.sprintStamina -= scene.staminaDrain * delta / 1000;
