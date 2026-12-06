@@ -343,6 +343,25 @@ if (
 
     static activateBeacon(scene) {
         scene.beaconActivated = true;
+
+        // Special Forgotten Shores completion celebration
+if (
+    scene.currentLevel.name === 'Forgotten Shores' &&
+    scene.hiddenArtifactCollected
+) {
+    scene.cameras.main.flash(
+        700, 255, 190, 70
+    );
+
+    scene.cameras.main.shake(450, 0.005);
+
+    scene.playTone(880, 0.25);
+
+    scene.time.delayedCall(180, () => {
+        scene.playTone(1100, 0.35);
+    });
+}
+
 // Camera feedback
 scene.cameras.main.shake(250, 0.003);
 // Brief cyan screen flash
