@@ -154,6 +154,54 @@ export class IslandBuilder {
             }
         });
 
+        // Ancient ruins — Forgotten Shores only
+if (level.name === 'Forgotten Shores') {
+
+    const addAncientRuin = (gridX, gridY) => {
+        const x = gridX * tileSize + 16;
+        const y = gridY * tileSize + 16;
+
+        // Mossy stone base
+        const base = scene.add.ellipse(
+            x, y + 5, 36, 22, 0x344b43
+        );
+
+        base.setDepth(y - 2);
+        base.setAlpha(0.85);
+
+        // Ancient stone
+        const stone = scene.add.rectangle(
+            x, y, 23, 18, 0x78877a
+        );
+
+        stone.setStrokeStyle(2, 0x35483e);
+        stone.setAngle((gridX * 13) % 25 - 12);
+        stone.setDepth(y);
+
+        // Glowing ancient symbol
+        const rune = scene.add.circle(
+            x, y, 4, 0x00ffff, 0.85
+        );
+
+        rune.setDepth(y + 1);
+
+        // Gentle glowing effect
+        scene.tweens.add({
+            targets: rune,
+            alpha: 0.25,
+            scale: 1.5,
+            duration: 1100,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+    };
+
+    addAncientRuin(14, 6);
+    addAncientRuin(18, 13);
+    addAncientRuin(14, 18);
+}
+
         // Create trees
         const addTree = (gridX, gridY) => {
             const x = gridX * tileSize + 16;
