@@ -72,6 +72,32 @@ this.water.setDepth(-10)
 if (level.name === 'Forgotten Shores') {
     this.water.setTint(0x559999);
 }
+
+// Forgotten Shores atmospheric mist
+if (level.name === 'Forgotten Shores') {
+    for (let i = 0; i < 8; i++) {
+        const mist = this.add.ellipse(
+            120 + i * 110,
+            150 + (i % 3) * 180,
+            130,
+            35,
+            0xb5eeee,
+            0.10
+        );
+
+        mist.setDepth(-5);
+
+        this.tweens.add({
+            targets: mist,
+            x: mist.x + 45,
+            alpha: 0.04,
+            duration: 5000 + i * 300,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+    }
+}
   
 // Swimming ocean fish
 const fishPositions = [
