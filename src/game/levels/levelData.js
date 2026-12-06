@@ -59,7 +59,7 @@ export const LEVELS = {
 
         level2: {
         name: 'Whispering Cove',
-        nextLevel: null,
+        nextLevel: 'level3',
 
         world: {
             width: 1024,
@@ -110,6 +110,63 @@ export const LEVELS = {
         beacon: {
             gridX: 16,
             gridY: 15
+        }
+    },
+        level3: {
+        name: 'Forgotten Shores',
+        nextLevel: null,
+
+        world: {
+            width: 1024,
+            height: 768,
+            tileSize: 32
+        },
+
+        // A new asymmetric island silhouette
+        shape: [
+            [15, 17],
+            [12, 20],
+            [10, 23],
+            [8, 25],
+            [7, 26],
+            [7, 27],
+            [8, 27],
+            [9, 26],
+            [10, 25],
+            [11, 24],
+            [10, 23],
+            [9, 22],
+            [8, 21],
+            [9, 20],
+            [11, 19],
+            [13, 18],
+            [15, 17]
+        ],
+
+        trees: [
+            [12, 7],
+            [23, 8],
+            [12, 13],
+            [21, 15],
+            [16, 17]
+        ],
+
+        rocks: [
+            [18, 6, 'rock'],
+            [25, 11, 'mossyRock'],
+            [14, 15, 'bush'],
+            [19, 17, 'rock']
+        ],
+
+        fragments: [
+            [24, 7],
+            [11, 12],
+            [17, 18]
+        ],
+
+        beacon: {
+            gridX: 17,
+            gridY: 10
         }
     }
 };
