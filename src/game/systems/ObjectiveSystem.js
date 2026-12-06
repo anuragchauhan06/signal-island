@@ -54,6 +54,46 @@ export class ObjectiveSystem {
         scene.beacon.setDepth(6);
         scene.beacon.setVisible(false);
 
+        // Ancient gate — Forgotten Shores only
+if (level.name === 'Forgotten Shores') {
+    const gateX = beaconX + 85;
+    const gateY = beaconY;
+
+    scene.ancientGate = scene.add.container(gateX, gateY);
+
+    const leftPillar = scene.add.rectangle(
+        -24, 0, 12, 48, 0x66776c
+    );
+
+    const rightPillar = scene.add.rectangle(
+        24, 0, 12, 48, 0x66776c
+    );
+
+    const topStone = scene.add.rectangle(
+        0, -24, 60, 12, 0x89998a
+    );
+
+    const rune = scene.add.circle(
+        0, -24, 5, 0x00ffff
+    );
+
+    scene.ancientGate.add([
+        leftPillar,
+        rightPillar,
+        topStone,
+        rune
+    ]);
+
+    scene.ancientGate.setDepth(gateY + 5);
+    scene.ancientGate.setVisible(false);
+
+    scene.gateParts = {
+        leftPillar,
+        rightPillar,
+        topStone
+    };
+}
+
         // Beacon interaction prompt
         scene.beaconPrompt = scene.add.text(
             0, 0,
@@ -132,12 +172,38 @@ scene.tweens.add({
                 );
 
                 // Reveal beacon when all fragments are collected
-                if (
-                    scene.fragmentCount ===
-                    scene.currentLevel.fragments.length
-                ) {
-                    scene.beacon.setVisible(true);
-                }
+               if (
+    scene.fragmentCount ===
+    scene.currentLevel.fragments.length
+) {
+    scene.beacon.setVisible(true);
+
+    if (scene.ancientGate && !scene.gateOpened) {
+        scene.gateOpened = true;
+        scene.ancientGate.setVisible(true);
+
+        scene.tweens.add({
+            targets: scene.gateParts.leftPillar,
+            x: -38,
+            duration: 900,
+            ease: 'Back.easeOut'
+        });
+
+        scene.tweens.add({
+            targets: scene.gateParts.rightPillar,
+            x: 38,
+            duration: 900,
+            ease: 'Back.easeOut'
+        });
+
+        scene.tweens.add({
+            targets: scene.gateParts.topStone,
+            y: -55,
+            duration: 900,
+            ease: 'Back.easeOut'
+        });
+    }
+}
 
                 console.log(
                     `Energy fragments: ${scene.fragmentCount}/${scene.currentLevel.fragments.length}`
