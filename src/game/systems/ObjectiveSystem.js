@@ -189,13 +189,20 @@ scene.cameras.main.flash(
         // Flash fades automatically
     }
 );
-        // Unlock the next level
-        if (scene.currentLevel.nextLevel) {
-            localStorage.setItem(
-                'signalIslandLevel2Unlocked',
-                'true'
-            );
-        }
+       // Unlock the next level
+if (scene.currentLevel.nextLevel === 'level2') {
+    localStorage.setItem(
+        'signalIslandLevel2Unlocked',
+        'true'
+    );
+}
+
+if (scene.currentLevel.nextLevel === 'level3') {
+    localStorage.setItem(
+        'signalIslandLevel3Unlocked',
+        'true'
+    );
+}
 
         // Beacon activation sound
         scene.playTone(523, 0.18);
@@ -245,11 +252,9 @@ scene.cameras.main.flash(
         });
 
         // Show completion message
-        scene.completionText.setText(
-            scene.currentLevel.nextLevel
-                ? 'Signal Island COMPLETE!'
-                : 'ALL SIGNALS RESTORED!'
-        );
+       scene.completionText.setText(
+    scene.currentLevel.name + ' COMPLETE!'
+);
 
         scene.restartText.setVisible(true);
 
