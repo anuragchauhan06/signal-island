@@ -418,10 +418,23 @@ if (scene.currentLevel.nextLevel === 'level3') {
             onComplete: () => pulse.destroy()
         });
 
-        // Show completion message
-       scene.completionText.setText(
-    scene.currentLevel.name + ' COMPLETE!'
-);
+       // Level completion reward
+if (
+    scene.currentLevel.name === 'Forgotten Shores' &&
+    scene.hiddenArtifactCollected
+) {
+    scene.completionText.setText(
+        'ANCIENT SECRETS DISCOVERED!'
+    );
+
+    scene.completionText.setColor('#ffd166');
+} else {
+    scene.completionText.setText(
+        scene.currentLevel.name + ' COMPLETE!'
+    );
+
+    scene.completionText.setColor('#ffffff');
+}
 
         scene.restartText.setVisible(true);
 
