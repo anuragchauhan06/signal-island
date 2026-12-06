@@ -6,6 +6,10 @@ export class LevelSelectUI {
             'signalIslandLevel2Unlocked'
         ) === 'true';
 
+        const level3Unlocked = localStorage.getItem(
+    'signalIslandLevel3Unlocked'
+) === 'true';
+
         const elements = [];
 
         const overlay = scene.add.rectangle(
@@ -74,10 +78,18 @@ export class LevelSelectUI {
             unlocked,
             'level2'
         );
+        createLevelButton(
+    480,
+    level3Unlocked
+        ? 'LEVEL 3 — FORGOTTEN SHORES'
+        : 'LEVEL 3 — LOCKED',
+    level3Unlocked,
+    'level3'
+);
 
         const hint = scene.add.text(
-            512, 510,
-            'Complete Level 1 to unlock Level 2',
+            512, 570,
+           'Complete previous levels to unlock the next adventure',
             {
                 fontSize: '18px',
                 color: '#cccccc'
