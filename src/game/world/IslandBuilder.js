@@ -233,6 +233,42 @@ const addAncientParticles = (gridX, gridY) => {
 addAncientParticles(14, 6);
 addAncientParticles(18, 13);
 addAncientParticles(14, 18);
+
+// Glowing mushrooms — Forgotten Shores
+const mushroomSpots = [
+    [11, 8],
+    [22, 10],
+    [12, 16],
+    [20, 18],
+    [16, 5]
+];
+
+mushroomSpots.forEach(([gridX, gridY], i) => {
+    const x = gridX * tileSize + 16;
+    const y = gridY * tileSize + 16;
+
+    const glow = scene.add.circle(
+        x, y, 9, 0x00ffff, 0.12
+    ).setDepth(y - 1);
+
+    const mushroom = scene.add.ellipse(
+        x, y, 12, 7,
+        i % 2 === 0 ? 0x48d9c8 : 0x9b72d1
+    ).setDepth(y + 1);
+
+    scene.add.rectangle(
+        x, y + 5, 4, 7, 0xd8d0ad
+    ).setDepth(y);
+
+    scene.tweens.add({
+        targets: glow,
+        alpha: 0.35,
+        scale: 1.4,
+        duration: 1300 + i * 150,
+        yoyo: true,
+        repeat: -1
+    });
+});
 }
 
         // Create trees
