@@ -200,6 +200,39 @@ if (level.name === 'Forgotten Shores') {
     addAncientRuin(14, 6);
     addAncientRuin(18, 13);
     addAncientRuin(14, 18);
+    // Floating ancient energy particles
+const addAncientParticles = (gridX, gridY) => {
+    const centerX = gridX * tileSize + 16;
+    const centerY = gridY * tileSize + 16;
+
+    for (let i = 0; i < 3; i++) {
+        const particle = scene.add.circle(
+            centerX + (i - 1) * 12,
+            centerY + 8 + (i % 2) * 6,
+            2,
+            0x8fffff,
+            0.7
+        );
+
+        particle.setDepth(centerY + 12);
+
+        scene.tweens.add({
+            targets: particle,
+            y: particle.y - 18,
+            alpha: 0.05,
+            scale: 0.4,
+            duration: 1200 + i * 250,
+            delay: i * 350,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+    }
+};
+
+addAncientParticles(14, 6);
+addAncientParticles(18, 13);
+addAncientParticles(14, 18);
 }
 
         // Create trees
