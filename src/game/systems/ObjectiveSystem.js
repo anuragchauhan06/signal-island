@@ -87,6 +87,23 @@ if (level.name === 'Forgotten Shores') {
     scene.ancientGate.setDepth(gateY + 5);
     scene.ancientGate.setVisible(false);
 
+    // Hidden energy artifact
+scene.hiddenArtifactCollected = false;
+
+scene.hiddenArtifact = scene.add.star(
+    gateX + 80,
+    gateY,
+    8,
+    7,
+    16,
+    0xffd166
+);
+
+scene.hiddenArtifact
+    .setStrokeStyle(2, 0xffffff)
+    .setDepth(gateY + 10)
+    .setVisible(false);
+
     scene.gateParts = {
         leftPillar,
         rightPillar,
@@ -181,7 +198,19 @@ scene.tweens.add({
     if (scene.ancientGate && !scene.gateOpened) {
         scene.gateOpened = true;
         scene.ancientGate.setVisible(true);
-        
+
+        // Reveal hidden artifact
+scene.hiddenArtifact.setVisible(true);
+
+scene.tweens.add({
+    targets: scene.hiddenArtifact,
+    angle: 360,
+    scale: 1.35,
+    duration: 1800,
+    repeat: -1,
+    ease: 'Sine.easeInOut'
+});
+
         // Ancient gate activation effects
 scene.cameras.main.shake(300, 0.004);
 
@@ -248,7 +277,45 @@ for (let i = 0; i < 8; i++) {
 
             return true;
         });
+// Collect hidden energy artifact
+if (
+    scene.hiddenArtifact &&
+    scene.hiddenArtifact.visible &&
+    !scene.hiddenArtifactCollected
+) {
+    const distance = Math.hypot(
+        scene.player.x - scene.hiddenArtifact.x,
+        scene.player.y - scene.hiddenArtifact.y
+    );
 
+    if (distance < 25) {
+        scene.hiddenArtifactCollected = true;
+        scene.hiddenArtifact.destroy();
+
+        scene.playTone(880, 0.2);
+
+        const foundText = scene.add.text(
+            scene.player.x,
+            scene.player.y - 40,
+            'RARE ARTIFACT FOUND!',
+            {
+                fontSize: '20px',
+                color: '#ffd166',
+                fontStyle: 'bold',
+                stroke: '#000000',
+                strokeThickness: 4
+            }
+        ).setOrigin(0.5).setDepth(10000);
+
+        scene.tweens.add({
+            targets: foundText,
+            y: foundText.y - 55,
+            alpha: 0,
+            duration: 1600,
+            onComplete: () => foundText.destroy()
+        });
+    }
+}
         // Beacon proximity detection
         if (scene.beacon.visible && !scene.beaconActivated) {
             const distanceToBeacon = Math.hypot(
