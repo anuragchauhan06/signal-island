@@ -181,6 +181,40 @@ scene.tweens.add({
     if (scene.ancientGate && !scene.gateOpened) {
         scene.gateOpened = true;
         scene.ancientGate.setVisible(true);
+        
+        // Ancient gate activation effects
+scene.cameras.main.shake(300, 0.004);
+
+scene.playTone(523, 0.15);
+
+scene.time.delayedCall(120, () => {
+    scene.playTone(784, 0.25);
+});
+
+// Cyan energy burst
+for (let i = 0; i < 8; i++) {
+    const angle = (Math.PI * 2 * i) / 8;
+
+    const particle = scene.add.circle(
+        scene.ancientGate.x,
+        scene.ancientGate.y,
+        4,
+        0x00ffff
+    );
+
+    particle.setDepth(100);
+
+    scene.tweens.add({
+        targets: particle,
+        x: particle.x + Math.cos(angle) * 65,
+        y: particle.y + Math.sin(angle) * 65,
+        alpha: 0,
+        scale: 0.2,
+        duration: 700,
+        ease: 'Cubic.easeOut',
+        onComplete: () => particle.destroy()
+    });
+}
 
         scene.tweens.add({
             targets: scene.gateParts.leftPillar,
