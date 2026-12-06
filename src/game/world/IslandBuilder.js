@@ -269,6 +269,38 @@ mushroomSpots.forEach(([gridX, gridY], i) => {
         repeat: -1
     });
 });
+// Ancient crystal formations
+const crystalSpots = [
+    [10, 10],
+    [23, 14],
+    [15, 19]
+];
+
+crystalSpots.forEach(([gridX, gridY]) => {
+    const x = gridX * tileSize + 16;
+    const y = gridY * tileSize + 16;
+
+    const crystal = scene.add.triangle(
+        x, y,
+        0, -15,
+        -9, 8,
+        9, 8,
+        0x35e6e0
+    );
+
+    crystal.setStrokeStyle(2, 0xbaffff);
+    crystal.setDepth(y + 2);
+
+    scene.tweens.add({
+        targets: crystal,
+        alpha: 0.55,
+        scale: 1.12,
+        duration: 1500,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut'
+    });
+});
 }
 
         // Create trees
