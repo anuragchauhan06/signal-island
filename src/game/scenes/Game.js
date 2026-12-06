@@ -58,15 +58,20 @@ this.obstacles = obstacles;
 // Audio system
 AudioSystem.create(this);
 
-        // Ocean background
-       this.water = this.add.tileSprite(
+       // Ocean background
+this.water = this.add.tileSprite(
     512, 384,
     1024, 768,
     'water'
 );
 
 this.water.setDepth(-10)
-        .setTileScale(2);
+    .setTileScale(2);
+
+// Forgotten Shores ocean atmosphere
+if (level.name === 'Forgotten Shores') {
+    this.water.setTint(0x559999);
+}
   
 // Swimming ocean fish
 const fishPositions = [
