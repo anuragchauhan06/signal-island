@@ -105,7 +105,6 @@ const fishPositions = [
     [930, 170, -1],
     [85, 650, 1],
     [940, 630, -1],
-    [500, 65, 1]
 ];
 
 fishPositions.forEach(([x, y, direction], index) => {
