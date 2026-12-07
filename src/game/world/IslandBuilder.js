@@ -351,6 +351,13 @@ const trunkWidths = [13, 15, 18];
 
             const tree = scene.add.container(x, y);
             tree.setDepth(y);
+            // Soft shadow beneath ancient tree
+const shadow = scene.add.ellipse(
+    0, -2, 38, 13, 0x17251e, 0.35
+);
+
+shadow.setDepth(-1);
+tree.add(shadow);
 
 const trunk = scene.add.rectangle(
     0, -23, trunkWidths[variant], 48, 0x493b32
