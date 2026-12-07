@@ -76,6 +76,14 @@ scene.sprintFootstepInterval = 230;
     static update(scene, delta) {
         let vx = 0;
         let vy = 0;
+        // Smooth movement settings
+const acceleration = 10;
+const deceleration = 14;
+
+if (scene.moveVelocityX === undefined) {
+    scene.moveVelocityX = 0;
+    scene.moveVelocityY = 0;
+}
 
         // Read movement input
         if (
@@ -156,7 +164,26 @@ const currentSpeed = isSprinting
     ? scene.speed * scene.sprintMultiplier
     : scene.speed;
 
-const movement = currentSpeed * delta / 1000;
+// Smooth acceleration and deceleration
+const smoothing = length > 0 ? acceleration : deceleration;
+const blend = 1 - Math.exp(-smoothing * delta / 1000);
+
+scene.moveVelocityX += (vx - scene.moveVelocityX) * blend;
+scene.moveVelocityY += (vy - scene.moveVelocityY) * blend;
+
+// Normalize smoothed diagonal movement
+const velocityLength = Math.hypot(
+    scene.moveVelocityX,
+    scene.moveVelocityY
+);
+
+if (velocityLength > 1) {
+    scene.moveVelocityX /= velocityLength;
+    scene.moveVelocityY /= velocityLength;
+}
+
+const movementX = scene.moveVelocityX * currentSpeed * delta / 1000;
+const movementY = scene.moveVelocityY * currentSpeed * delta / 1000;
 // Procedural footstep sounds
 if (length > 0) {
     scene.footstepTimer += delta;
@@ -181,15 +208,13 @@ if (length > 0) {
     scene.footstepTimer = 0;
 }
         // Horizontal collision
-        const nextX = scene.player.x + vx * movement;
-
+        const nextX = scene.player.x + movementX;
         if (!scene.isBlocked(nextX, scene.player.y)) {
             scene.player.x = nextX;
         }
 
         // Vertical collision
-        const nextY = scene.player.y + vy * movement;
-
+      const nextY = scene.player.y + movementY;
         if (!scene.isBlocked(scene.player.x, nextY)) {
             scene.player.y = nextY;
         }
