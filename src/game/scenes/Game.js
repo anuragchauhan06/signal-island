@@ -64,6 +64,15 @@ this.water = this.add.tileSprite(
     1024, 768,
     'water'
 );
+// Gentle ocean movement
+this.tweens.add({
+    targets: this.water,
+    tilePositionX: 32,
+    duration: 12000,
+    yoyo: true,
+    repeat: -1,
+    ease: 'Sine.easeInOut'
+});
 
 this.water.setDepth(-10)
     .setTileScale(2);
