@@ -302,9 +302,16 @@ seagullPositions.forEach(([x, y], index) => {
     });
 });
 
-     // Create player
+// Create player
 PlayerSystem.create(this);
 StaminaUI.create(this);
+
+// Hide stamina during level selection
+if (!data.startImmediately) {
+    this.staminaBarBg.setVisible(false);
+    this.staminaBarFill.setVisible(false);
+    this.staminaLabel.setVisible(false);
+}
 
 // Create objective system
 ObjectiveSystem.create(this, level, tileSize);
