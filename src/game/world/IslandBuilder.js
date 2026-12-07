@@ -335,14 +335,26 @@ crystalSpots.forEach(([gridX, gridY]) => {
         const addAncientTree = (gridX, gridY) => {
             const x = gridX * tileSize + 16;
             const y = gridY * tileSize + 30;
+            // Natural variation between ancient trees
+const variant = Math.abs(gridX * 3 + gridY) % 3;
+
+const crownScales = [0.85, 1, 1.15];
+ 
+const foliageColors = [
+    [0x167f70, 0x20a58a],
+    [0x126b63, 0x249b83],
+    [0x25836b, 0x36aa79]
+];
+
+const treeColors = foliageColors[variant];
+const trunkWidths = [13, 15, 18];
 
             const tree = scene.add.container(x, y);
             tree.setDepth(y);
 
-            // Thick ancient trunk
-            const trunk = scene.add.rectangle(
-                0, -23, 15, 48, 0x493b32
-            );
+const trunk = scene.add.rectangle(
+    0, -23, trunkWidths[variant], 48, 0x493b32
+);
 
             tree.add(trunk);
 
@@ -360,8 +372,10 @@ crystalSpots.forEach(([gridX, gridY]) => {
             tree.add([leftBranch, rightBranch]);
 
             // Mystical foliage
-            const crown = scene.add.container(0, -65);
+           const crown = scene.add.container(0, -65);
             tree.add(crown);
+            crown.setScale(crownScales[variant]);
+
 
             const glow = scene.add.ellipse(
                 0, 0, 65, 48, 0x36d6b0, 0.12
@@ -383,7 +397,7 @@ crystalSpots.forEach(([gridX, gridY]) => {
                     leafY,
                     width,
                     height,
-                    index % 2 === 0 ? 0x167f70 : 0x20a58a
+                    treeColors[index % 2]
                 );
 
                 crown.add(leaf);
