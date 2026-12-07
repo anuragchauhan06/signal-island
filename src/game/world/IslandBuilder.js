@@ -302,7 +302,8 @@ crystalSpots.forEach(([gridX, gridY]) => {
 });
 }
 
-        // Create trees
+       
+        // Create original palm trees
         const addTree = (gridX, gridY) => {
             const x = gridX * tileSize + 16;
             const y = gridY * tileSize + 30;
@@ -313,7 +314,6 @@ crystalSpots.forEach(([gridX, gridY]) => {
 
             tree.setDepth(y);
 
-            // Gentle palm tree sway
             scene.tweens.add({
                 targets: tree,
                 angle: 3,
@@ -330,6 +330,107 @@ crystalSpots.forEach(([gridX, gridY]) => {
                 height: 14
             });
         };
+
+        // Ancient trees for Forgotten Shores
+        const addAncientTree = (gridX, gridY) => {
+            const x = gridX * tileSize + 16;
+            const y = gridY * tileSize + 30;
+
+            const tree = scene.add.container(x, y);
+            tree.setDepth(y);
+
+            // Thick ancient trunk
+            const trunk = scene.add.rectangle(
+                0, -23, 15, 48, 0x493b32
+            );
+
+            tree.add(trunk);
+
+            // Twisted branches
+            const leftBranch = scene.add.rectangle(
+                -9, -39, 20, 7, 0x594638
+            );
+            leftBranch.setRotation(-0.55);
+
+            const rightBranch = scene.add.rectangle(
+                9, -44, 20, 7, 0x594638
+            );
+            rightBranch.setRotation(0.55);
+
+            tree.add([leftBranch, rightBranch]);
+
+            // Mystical foliage
+            const crown = scene.add.container(0, -65);
+            tree.add(crown);
+
+            const glow = scene.add.ellipse(
+                0, 0, 65, 48, 0x36d6b0, 0.12
+            );
+
+            crown.add(glow);
+
+            const leaves = [
+                [-19, 5, 30, 27],
+                [0, -9, 38, 34],
+                [20, 5, 30, 27],
+                [-8, -22, 29, 25],
+                [12, -23, 29, 25]
+            ];
+
+            leaves.forEach(([leafX, leafY, width, height], index) => {
+                const leaf = scene.add.ellipse(
+                    leafX,
+                    leafY,
+                    width,
+                    height,
+                    index % 2 === 0 ? 0x167f70 : 0x20a58a
+                );
+
+                crown.add(leaf);
+            });
+
+            // Glowing details
+            const lights = [
+                [-12, -8],
+                [13, 2],
+                [4, -25]
+            ];
+
+            lights.forEach(([lightX, lightY]) => {
+                const light = scene.add.circle(
+                    lightX, lightY, 2.5, 0x9affdf, 0.9
+                );
+
+                crown.add(light);
+            });
+
+            // Gentle foliage movement
+            scene.tweens.add({
+                targets: crown,
+                angle: 3,
+                duration: 2200 + gridX * 80,
+                yoyo: true,
+                repeat: -1,
+                ease: 'Sine.easeInOut'
+            });
+
+            // Tree collision
+            obstacles.push({
+                x,
+                y: y - 8,
+                width: 25,
+                height: 18
+            });
+        };
+
+        // Place trees according to the current level
+        level.trees.forEach(([x, y]) => {
+            if (level.name === 'Forgotten Shores') {
+                addAncientTree(x, y);
+            } else {
+                addTree(x, y);
+            }
+        });
 
         // Create rocks and bushes
         const addRock = (gridX, gridY, key) => {
@@ -349,13 +450,6 @@ crystalSpots.forEach(([gridX, gridY]) => {
             });
         };
 
-        // Place trees (skip old palm trees in Forgotten Shores)
-if (level.name !== 'Forgotten Shores') {
-    level.trees.forEach(([x, y]) => {
-        addTree(x, y);
-    });
-}
-
         // Place rocks and bushes
         level.rocks.forEach(([x, y, key]) => {
             addRock(x, y, key);
@@ -367,3 +461,4 @@ if (level.name !== 'Forgotten Shores') {
         };
     }
 }
+
