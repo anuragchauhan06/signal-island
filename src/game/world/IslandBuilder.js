@@ -90,69 +90,68 @@ export class IslandBuilder {
             }
         });
 
-        // Tropical flowers
-        shape.forEach(([left, right], index) => {
-            const y = index + 3;
+        
+// Tropical flowers - only 4 per map
+const flowerPositions = [
+    [8, 7],
+    [20, 8],
+    [11, 15],
+    [22, 17]
+];
 
-            for (let x = left + 2; x < right - 1; x++) {
-                if ((x * 17 + y * 11) % 19 === 0) {
-                    const flowerColors = [
-                        0xff6b9d,
-                        0xffd166,
-                        0xc084fc,
-                        0xffffff
-                    ];
+flowerPositions.forEach(([x, y], index) => {
+    const flowerColors = [
+        0xff6b9d,
+        0xffd166,
+        0xc084fc,
+        0xffffff
+    ];
 
-                    const color =
-                        flowerColors[(x + y) % flowerColors.length];
+    const color = flowerColors[index];
 
-                    const flowerX = x * tileSize + 16;
-                    const flowerY = y * tileSize + 16;
+    const flower = scene.add.container(
+        x * tileSize + 16,
+        y * tileSize + 16
+    );
 
-                    const flower = scene.add.container(
-                        flowerX,
-                        flowerY
-                    );
+    flower.setDepth(y * tileSize + 2);
 
-                    flower.setDepth(y * tileSize + 2);
+    const petalPositions = [
+        [0, -4],
+        [0, 4],
+        [-4, 0],
+        [4, 0]
+    ];
 
-                    const petalPositions = [
-                        [0, -4],
-                        [0, 4],
-                        [-4, 0],
-                        [4, 0]
-                    ];
+    petalPositions.forEach(([offsetX, offsetY]) => {
+        const petal = scene.add.circle(
+            offsetX,
+            offsetY,
+            3,
+            color
+        );
 
-                    petalPositions.forEach(([offsetX, offsetY]) => {
-                        const petal = scene.add.circle(
-                            offsetX,
-                            offsetY,
-                            3,
-                            color
-                        );
+        flower.add(petal);
+    });
 
-                        flower.add(petal);
-                    });
+    const center = scene.add.circle(
+        0, 0, 2, 0xffe66d
+    );
 
-                    const center = scene.add.circle(
-                        0, 0, 2, 0xffe66d
-                    );
+    flower.add(center);
 
-                    flower.add(center);
+    // Gentle flower sway
+    scene.tweens.add({
+        targets: flower,
+        angle: 7,
+        duration: 1400 + (index % 3) * 200,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+        delay: index * 150
+    });
+});
 
-                    // Gentle flower sway
-                    scene.tweens.add({
-                        targets: flower,
-                        angle: 7,
-                        duration: 1400 + (x % 3) * 200,
-                        yoyo: true,
-                        repeat: -1,
-                        ease: 'Sine.easeInOut',
-                        delay: (x * 100) % 800
-                    });
-                }
-            }
-        });
 
         // Ancient ruins — Forgotten Shores only
 if (level.name === 'Forgotten Shores') {
