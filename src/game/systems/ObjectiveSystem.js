@@ -21,6 +21,15 @@ export class ObjectiveSystem {
             fragment.setStrokeStyle(2, 0xffffff);
 
             scene.fragments.push(fragment);
+            // Gentle energy fragment pulse
+scene.tweens.add({
+    targets: fragment,
+    scale: 1.2,
+    duration: 900,
+    yoyo: true,
+    repeat: -1,
+    ease: 'Sine.easeInOut'
+});
         });
 
         // Signal beacon position
