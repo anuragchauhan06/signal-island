@@ -349,10 +349,12 @@ crystalSpots.forEach(([gridX, gridY]) => {
             });
         };
 
-        // Place trees
-        level.trees.forEach(([x, y]) => {
-            addTree(x, y);
-        });
+        // Place trees (skip old palm trees in Forgotten Shores)
+if (level.name !== 'Forgotten Shores') {
+    level.trees.forEach(([x, y]) => {
+        addTree(x, y);
+    });
+}
 
         // Place rocks and bushes
         level.rocks.forEach(([x, y, key]) => {
