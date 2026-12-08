@@ -97,7 +97,7 @@ shape.forEach(([left, right], index) => {
             }
         });
 
-        
+       if (level.name !== 'The Forgotten Desert') { 
 // Tropical flowers - only 4 per map
 const flowerPositions = [
     [8, 7],
@@ -158,7 +158,7 @@ flowerPositions.forEach(([x, y], index) => {
         delay: index * 150
     });
 });
-
+       }
 
         // Ancient ruins — Forgotten Shores only
 if (level.name === 'Forgotten Shores') {
@@ -203,9 +203,89 @@ if (level.name === 'Forgotten Shores') {
         });
     };
 
+// Desert oasis
+const addOasis = (gridX, gridY) => {
+    const x = gridX * tileSize + 16;
+    const y = gridY * tileSize + 16;
+
+    const oasis = scene.add.container(x, y);
+    oasis.setDepth(y);
+
+    // Sandy shoreline
+    const shore = scene.add.ellipse(
+        0, 0, 112, 72, 0xd9ad68
+    );
+
+    // Shallow turquoise water
+    const water = scene.add.ellipse(
+        0, -2, 91, 53, 0x28b8b0
+    );
+
+    const waterHighlight = scene.add.ellipse(
+        -12, -9, 35, 8, 0x9af0dc, 0.55
+    );
+
+    const waterRipple = scene.add.ellipse(
+        13, 9, 24, 5, 0xb4fff0, 0.5
+    );
+
+    oasis.add([
+        shore,
+        water,
+        waterHighlight,
+        waterRipple
+    ]);
+
+    // Gentle water ripple animation
+    scene.tweens.add({
+        targets: waterRipple,
+        scaleX: 1.5,
+        alpha: 0.1,
+        duration: 1400,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut'
+    });
+
+    scene.tweens.add({
+        targets: waterHighlight,
+        x: -5,
+        duration: 2200,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut'
+    });
+
+    // Small shoreline stones
+    [
+        [-47, -5],
+        [42, -15],
+        [-25, 29],
+        [35, 24]
+    ].forEach(([offsetX, offsetY]) => {
+        const stone = scene.add.circle(
+            offsetX,
+            offsetY,
+            3,
+            0x8d7755
+        );
+
+        oasis.add(stone);
+    });
+};
+
+
     addAncientRuin(14, 6);
     addAncientRuin(18, 13);
     addAncientRuin(14, 18);
+
+    // Create oasis only in Forgotten Desert
+if (level.name === 'The Forgotten Desert') {
+    addOasis(
+        level.oasis.gridX,
+        level.oasis.gridY
+    );
+}
     // Floating ancient energy particles
 const addAncientParticles = (gridX, gridY) => {
     const centerX = gridX * tileSize + 16;
