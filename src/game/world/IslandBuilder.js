@@ -459,6 +459,54 @@ const trunk = scene.add.rectangle(
                 addTree(x, y);
             }
         });
+        // Place desert cacti
+if (level.name === 'The Forgotten Desert') {
+    level.cacti.forEach(([x, y]) => {
+        addCactus(x, y);
+    });
+}
+
+
+// Create desert cacti
+const addCactus = (gridX, gridY) => {
+    const x = gridX * tileSize + 16;
+    const y = gridY * tileSize + 16;
+
+    const cactus = scene.add.container(x, y);
+    cactus.setDepth(y);
+
+    // Main cactus body
+    const body = scene.add.rectangle(
+        0, -13, 13, 34, 0x347b45
+    );
+
+    // Left cactus arm
+    const leftArm = scene.add.rectangle(
+        -10, -17, 7, 17, 0x438d4d
+    );
+
+    // Right cactus arm
+    const rightArm = scene.add.rectangle(
+        10, -11, 7, 14, 0x438d4d
+    );
+
+    cactus.add([body, leftArm, rightArm]);
+
+    // Small cactus highlights
+    const highlight = scene.add.rectangle(
+        -3, -15, 2, 23, 0x82b96a, 0.7
+    );
+
+    cactus.add(highlight);
+
+    // Collision area
+    obstacles.push({
+        x,
+        y: y - 5,
+        width: 22,
+        height: 24
+    });
+};
 
         // Create rocks and bushes
         const addRock = (gridX, gridY, key) => {
