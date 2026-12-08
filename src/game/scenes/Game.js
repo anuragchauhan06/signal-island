@@ -107,6 +107,33 @@ if (level.name === 'Forgotten Shores') {
         });
     }
 }
+
+// Forgotten Desert heat haze
+if (level.name === 'The Forgotten Desert') {
+    for (let i = 0; i < 7; i++) {
+        const heatHaze = this.add.ellipse(
+            100 + i * 135,
+            170 + (i % 3) * 190,
+            100,
+            12,
+            0xffe2a1,
+            0.12
+        );
+
+        heatHaze.setDepth(-4);
+
+        this.tweens.add({
+            targets: heatHaze,
+            x: heatHaze.x + 25,
+            scaleX: 1.4,
+            alpha: 0.03,
+            duration: 3000 + i * 250,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+    }
+}
   
 // Swimming ocean fish
 const fishPositions = [
