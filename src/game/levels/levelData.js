@@ -168,5 +168,72 @@ export const LEVELS = {
             gridX: 17,
             gridY: 10
         }
+    },
+    level4: {
+        name: 'The Forgotten Desert',
+        nextLevel: null,
+
+        world: {
+            width: 1024,
+            height: 768,
+            tileSize: 32
+        },
+
+        // Wide desert landscape
+        shape: [
+            [14, 17],
+            [11, 20],
+            [9, 22],
+            [8, 23],
+            [7, 24],
+            [6, 25],
+            [6, 25],
+            [5, 26],
+            [5, 26],
+            [5, 26],
+            [6, 25],
+            [6, 25],
+            [7, 24],
+            [8, 23],
+            [9, 22],
+            [10, 21],
+            [12, 19],
+            [14, 17]
+        ],
+
+        // Desert decorations - populated in upcoming commits
+        trees: [],
+        rocks: [],
+
+        cacti: [
+            [10, 8],
+            [23, 7],
+            [8, 15],
+            [24, 16],
+            [17, 19]
+        ],
+
+        ruins: [
+            [15, 7],
+            [20, 13],
+            [12, 17]
+        ],
+
+        oasis: {
+            gridX: 19,
+            gridY: 9
+        },
+
+        fragments: [
+            [9, 10],
+            [24, 12],
+            [17, 18]
+        ],
+
+        beacon: {
+            gridX: 16,
+            gridY: 13
+        }
     }
+
 };
