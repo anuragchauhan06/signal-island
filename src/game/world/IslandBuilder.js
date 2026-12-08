@@ -547,13 +547,6 @@ const trunk = scene.add.rectangle(
                 addTree(x, y);
             }
         });
-        // Place desert cacti
-if (level.name === 'The Forgotten Desert') {
-    level.cacti.forEach(([x, y]) => {
-        addCactus(x, y);
-    });
-}
-
 
 // Create desert cacti
 const addCactus = (gridX, gridY) => {
@@ -595,6 +588,12 @@ const addCactus = (gridX, gridY) => {
         height: 24
     });
 };
+  // Place desert cacti
+if (level.name === 'The Forgotten Desert') {
+    level.cacti.forEach(([x, y]) => {
+        addCactus(x, y);
+    });
+}
 
         // Create rocks and bushes
         const addRock = (gridX, gridY, key) => {
