@@ -578,6 +578,56 @@ const addDesertDecoration = (gridX, gridY, type) => {
     });
 };
 
+        // Ancient sandstone ruins
+        const addAncientRuin = (gridX, gridY) => {
+            const x = gridX * tileSize + 16;
+            const y = gridY * tileSize + 16;
+
+            const ruin = scene.add.container(x, y);
+            ruin.setDepth(y + 15);
+
+            // Sandstone foundation
+            const base = scene.add.rectangle(
+                0, 4, 48, 10, 0x9b7047
+            );
+
+            // Two ancient pillars
+            const leftPillar = scene.add.rectangle(
+                -15, -17, 10, 37, 0xc49a68
+            );
+
+            const rightPillar = scene.add.rectangle(
+                15, -17, 10, 37, 0xb88b59
+            );
+
+            // Broken top structure
+            const topStone = scene.add.rectangle(
+                0, -39, 43, 9, 0xd0a675
+            );
+
+            // Stone details
+            const crack = scene.add.rectangle(
+                8, -35, 2, 9, 0x795638
+            );
+
+            ruin.add([
+                base,
+                leftPillar,
+                rightPillar,
+                topStone,
+                crack
+            ]);
+
+            // Collision area
+            obstacles.push({
+                x,
+                y: y - 12,
+                width: 43,
+                height: 35
+            });
+        };
+
+
 
         // Place rocks and bushes
         level.rocks.forEach(([x, y, key]) => {
@@ -591,6 +641,12 @@ if (level.name === 'The Forgotten Desert') {
     addDesertDecoration(11, 18, 'bush');
     addDesertDecoration(23, 10, 'bush');
     addDesertDecoration(17, 6, 'bush');
+}
+// Place ancient sandstone ruins
+if (level.name === 'The Forgotten Desert') {
+    level.ruins.forEach(([x, y]) => {
+        addAncientRuin(x, y);
+    });
 }
 
 
