@@ -396,7 +396,51 @@ crystalSpots.forEach(([gridX, gridY]) => {
     });
 });
 }
+// Forgotten Desert oasis
+if (level.name === 'The Forgotten Desert') {
+    const x = level.oasis.gridX * tileSize + 16;
+    const y = level.oasis.gridY * tileSize + 16;
 
+    const oasis = scene.add.container(x, y);
+    oasis.setDepth(y);
+
+    const shore = scene.add.ellipse(
+        0, 0, 112, 72, 0xd9ad68
+    );
+
+    const water = scene.add.ellipse(
+        0, -2, 91, 53, 0x28b8b0
+    );
+
+    const highlight = scene.add.ellipse(
+        -12, -9, 35, 8, 0x9af0dc, 0.55
+    );
+
+    const ripple = scene.add.ellipse(
+        13, 9, 24, 5, 0xb4fff0, 0.5
+    );
+
+    oasis.add([shore, water, highlight, ripple]);
+
+    scene.tweens.add({
+        targets: ripple,
+        scaleX: 1.5,
+        alpha: 0.1,
+        duration: 1400,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut'
+    });
+
+    scene.tweens.add({
+        targets: highlight,
+        x: -5,
+        duration: 2200,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut'
+    });
+}
        
         // Create original palm trees
         const addTree = (gridX, gridY) => {
