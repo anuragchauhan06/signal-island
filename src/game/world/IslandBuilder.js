@@ -7,22 +7,29 @@ export class IslandBuilder {
         const islandRows = Array(24).fill(null);
         const obstacles = [];
 
-        // Draw sandy island
-        shape.forEach(([left, right], index) => {
-            const y = index + 3;
+       
+// Draw sandy island
+shape.forEach(([left, right], index) => {
+    const y = index + 3;
 
-            islandRows[y] = [left, right];
+    islandRows[y] = [left, right];
 
-            for (let x = left; x <= right; x++) {
-                scene.add.image(
-                    x * tileSize,
-                    y * tileSize,
-                    'sand'
-                )
-                    .setOrigin(0)
-                    .setDisplaySize(tileSize, tileSize);
-            }
-        });
+    for (let x = left; x <= right; x++) {
+        const sandTile = scene.add.image(
+            x * tileSize,
+            y * tileSize,
+            'sand'
+        )
+            .setOrigin(0)
+            .setDisplaySize(tileSize, tileSize);
+
+        // Golden sand for Forgotten Desert
+        if (level.name === 'The Forgotten Desert') {
+            sandTile.setTint(0xe8bd70);
+        }
+    }
+});
+
 
         // Beach decorations
         shape.forEach(([left, right], index) => {
