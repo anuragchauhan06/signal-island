@@ -37,7 +37,7 @@ export class Game extends Scene {
    create(data = {}) {
     const levelKey = data.levelKey && LEVELS[data.levelKey]
         ? data.levelKey
-        : 'level1';
+        : 'level4';
 
     const level = LEVELS[levelKey];
 
@@ -57,6 +57,11 @@ this.obstacles = obstacles;
        
 // Audio system
 AudioSystem.create(this);
+
+// Desert ambient wind
+if (level.name === 'The Forgotten Desert') {
+    AudioSystem.startDesertAmbience(this);
+}
 
        // Ocean background
 this.water = this.add.tileSprite(
@@ -135,6 +140,37 @@ if (level.name === 'The Forgotten Desert') {
     }
 }
   
+// Forgotten Desert drifting sand particles
+if (level.name === 'The Forgotten Desert') {
+    for (let i = 0; i < 22; i++) {
+        const sandParticle = this.add.circle(
+            Phaser.Math.Between(0, 1024),
+            Phaser.Math.Between(0, 768),
+            Phaser.Math.Between(1, 2),
+            0xf5d49a,
+            0.45
+        );
+
+        sandParticle.setDepth(-3);
+
+        this.tweens.add({
+            targets: sandParticle,
+            x: sandParticle.x + Phaser.Math.Between(45, 100),
+            y: sandParticle.y - Phaser.Math.Between(5, 25),
+            alpha: 0.08,
+            duration: Phaser.Math.Between(4000, 7000),
+            repeat: -1,
+            onRepeat: () => {
+                sandParticle.setPosition(
+                    Phaser.Math.Between(-50, 0),
+                    Phaser.Math.Between(0, 768)
+                );
+                sandParticle.setAlpha(0.45);
+            }
+        });
+    }
+}
+
 // Swimming ocean fish
 const fishPositions = [
     [75, 130, 1],
