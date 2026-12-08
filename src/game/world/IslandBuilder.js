@@ -526,10 +526,73 @@ const addCactus = (gridX, gridY) => {
             });
         };
 
+// Desert boulders and dry bushes
+const addDesertDecoration = (gridX, gridY, type) => {
+    const x = gridX * tileSize + 16;
+    const y = gridY * tileSize + 16;
+
+    const decoration = scene.add.container(x, y);
+    decoration.setDepth(y + 10);
+
+    if (type === 'boulder') {
+        const base = scene.add.ellipse(
+            0, 0, 31, 23, 0x98734b
+        );
+
+        const highlight = scene.add.ellipse(
+            -5, -5, 13, 7, 0xc49a66, 0.8
+        );
+
+        const shadow = scene.add.ellipse(
+            2, 8, 20, 5, 0x634b36, 0.45
+        );
+
+        decoration.add([shadow, base, highlight]);
+    }
+
+    if (type === 'bush') {
+        const colors = [0x947b3c, 0x75652e, 0xb49a50];
+
+        [-9, 0, 9].forEach((offset, index) => {
+            const branch = scene.add.ellipse(
+                offset, 0, 15, 9, colors[index]
+            );
+
+            branch.setRotation(index * 0.4);
+            decoration.add(branch);
+        });
+
+        // Dry branches
+        const twig = scene.add.rectangle(
+            0, -5, 2, 13, 0x755337
+        );
+
+        decoration.add(twig);
+    }
+
+    obstacles.push({
+        x,
+        y,
+        width: 25,
+        height: 20
+    });
+};
+
+
         // Place rocks and bushes
         level.rocks.forEach(([x, y, key]) => {
             addRock(x, y, key);
         });
+
+// Place desert boulders and dry bushes
+if (level.name === 'The Forgotten Desert') {
+    addDesertDecoration(13, 9, 'boulder');
+    addDesertDecoration(21, 16, 'boulder');
+    addDesertDecoration(11, 18, 'bush');
+    addDesertDecoration(23, 10, 'bush');
+    addDesertDecoration(17, 6, 'bush');
+}
+
 
         return {
             islandRows,
