@@ -224,16 +224,15 @@ export const LEVELS = {
             gridY: 9
         },
 
-        fragments: [
-            [9, 10],
-            [24, 12],
-            [17, 18]
-        ],
+       fragments: [[9,10],[24,12],[17,18]],
 
-        beacon: {
-            gridX: 16,
-            gridY: 13
-        }
+relics: [
+    [12, 11],
+    [22, 8],
+    [20, 17]
+],
+
+beacon: { gridX:16, gridY:13 }
     }
 
 };
