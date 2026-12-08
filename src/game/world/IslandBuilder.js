@@ -59,43 +59,51 @@ shape.forEach(([left, right], index) => {
             });
         });
 
-        // Draw grass inside the sandy border
-        shape.forEach(([left, right], index) => {
-            const y = index + 3;
+      // Draw terrain inside the sandy border
+shape.forEach(([left, right], index) => {
+    const y = index + 3;
 
-            for (let x = left + 1; x < right; x++) {
-                const tile = (x * 7 + y * 3) % 17 === 0
-                    ? 'grass2'
-                    : 'grass';
+    for (let x = left + 1; x < right; x++) {
+        const isDesert = level.name === 'The Forgotten Desert';
 
-                scene.add.image(
-                    x * tileSize,
-                    y * tileSize,
-                    tile
-                )
-                    .setOrigin(0)
-                    .setDisplaySize(tileSize, tileSize);
+        const tile = isDesert
+            ? 'sand'
+            : ((x * 7 + y * 3) % 17 === 0 ? 'grass2' : 'grass');
+
+        const terrainTile = scene.add.image(
+            x * tileSize,
+            y * tileSize,
+            tile
+        )
+            .setOrigin(0)
+            .setDisplaySize(tileSize, tileSize);
+
+        if (isDesert) {
+            terrainTile.setTint(0xe8bd70);
+        }
+    }
+});
+
+// Decorative grass details - skip desert
+if (level.name !== 'The Forgotten Desert') {
+    shape.forEach(([left, right], index) => {
+        const y = index + 3;
+
+        for (let x = left + 1; x < right; x++) {
+            if ((x * 13 + y * 7) % 9 === 0) {
+                const grassDetail = scene.add.circle(
+                    x * tileSize + 16,
+                    y * tileSize + 16,
+                    2,
+                    0x8bcf75,
+                    0.65
+                );
+
+                grassDetail.setDepth(y * tileSize + 1);
             }
-        });
-
-        // Decorative grass details
-        shape.forEach(([left, right], index) => {
-            const y = index + 3;
-
-            for (let x = left + 1; x < right; x++) {
-                if ((x * 13 + y * 7) % 9 === 0) {
-                    const grassDetail = scene.add.circle(
-                        x * tileSize + 16,
-                        y * tileSize + 16,
-                        2,
-                        0x8bcf75,
-                        0.65
-                    );
-
-                    grassDetail.setDepth(y * tileSize + 1);
-                }
-            }
-        });
+        }
+    });
+}
 
        if (level.name !== 'The Forgotten Desert') { 
 // Tropical flowers - only 4 per map
