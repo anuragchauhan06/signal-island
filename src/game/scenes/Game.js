@@ -37,7 +37,7 @@ export class Game extends Scene {
    create(data = {}) {
     const levelKey = data.levelKey && LEVELS[data.levelKey]
         ? data.levelKey
-        : 'level4';
+        : 'level1';
 
     const level = LEVELS[levelKey];
 
@@ -174,7 +174,7 @@ if (level.name === 'The Forgotten Desert') {
 // Swimming ocean fish
 const fishPositions = [
     [75, 130, 1],
-    [930, 170, -1],
+    [930, 150, -1],
     [85, 650, 1],
     [940, 630, -1],
 ];
