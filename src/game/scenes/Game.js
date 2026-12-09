@@ -506,7 +506,7 @@ this.restartText
     // Start screen overlay
 this.startOverlay = this.add.rectangle(
     512, 384, 1024, 768,
-    0x000000, 0.75
+    0x000000, 0.80
 );
 
 this.startOverlay
