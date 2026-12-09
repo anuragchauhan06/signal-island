@@ -275,10 +275,10 @@ bubblePositions.forEach(([x, y], index) => {
 
 // Drifting ocean clouds
 const cloudPositions = [
-    [160, 100],
-    [820, 120],
-    [120, 680],
-    [900, 690]
+    [160, 120],
+    [820, 140],
+    [120, 690],
+    [900, 700]
 ];
 
 cloudPositions.forEach(([x, y], index) => {
