@@ -242,7 +242,7 @@ bubblePositions.forEach(([x, y], index) => {
     // Transparent bubble body
     const body = this.add.circle(
         0, 0, size,
-        0x9be7ff, 0.12
+        0x9be7ff, 0.13
     );
 
     body.setStrokeStyle(1.5, 0xc8f5ff, 0.85);
