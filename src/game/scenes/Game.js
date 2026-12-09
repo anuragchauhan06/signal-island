@@ -173,10 +173,10 @@ if (level.name === 'The Forgotten Desert') {
 
 // Swimming ocean fish
 const fishPositions = [
-    [75, 130, 1],
-    [930, 150, -1],
-    [85, 650, 1],
-    [940, 630, -1],
+    [80, 150, 1],
+    [910, 140, -1],
+    [90, 630, 1],
+    [910, 610, -1],
 ];
 
 fishPositions.forEach(([x, y, direction], index) => {
