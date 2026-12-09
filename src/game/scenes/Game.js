@@ -389,7 +389,7 @@ ObjectiveSystem.create(this, level, tileSize);
 
 // Camera follow
 this.cameras.main.setBounds(0, 0, 1024, 768);
-this.cameras.main.setZoom(1.35);
+this.cameras.main.setZoom(1.30);
 this.cameras.main.startFollow(this.player, true, 0.08, 0.08);
 // Energy counter HUD
 this.fragmentText = this.add.text(150, 145, 'Energy: 0/3', {
