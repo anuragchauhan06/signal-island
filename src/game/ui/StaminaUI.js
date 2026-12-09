@@ -53,7 +53,7 @@ export class StaminaUI {
     if (percentage <= 0.1) {
         // Critical: red
         scene.staminaBarFill.setFillStyle(0xff3333);
-    } else if (percentage <= 0.2) {
+    } else if (percentage <= 0.3) {
         // Low: orange
         scene.staminaBarFill.setFillStyle(0xffa500);
     } else {
