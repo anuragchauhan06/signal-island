@@ -108,9 +108,9 @@ if (level.name !== 'The Forgotten Desert') {
        if (level.name !== 'The Forgotten Desert') { 
 // Tropical flowers - only 4 per map
 const flowerPositions = [
-    [8, 7],
-    [20, 8],
-    [11, 15],
+    [8, 6],
+    [20, 9],
+    [11, 18],
     [22, 17]
 ];
 
@@ -330,10 +330,10 @@ addAncientParticles(14, 18);
 
 // Glowing mushrooms — Forgotten Shores
 const mushroomSpots = [
-    [11, 8],
-    [22, 10],
-    [12, 16],
-    [20, 18],
+    [11, 10],
+    [22, 8],
+    [12, 18],
+    [22, 18],
     [16, 5]
 ];
 
