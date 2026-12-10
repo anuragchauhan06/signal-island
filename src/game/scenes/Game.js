@@ -585,8 +585,8 @@ if (
 }
     
         // Gentle ocean movement
-this.water.tilePositionX += 0.015 * delta;
-this.water.tilePositionY += 0.005 * delta;
+this.water.tilePositionX += 0.016 * delta;
+this.water.tilePositionY += 0.006 * delta;
 
        // Update player movement and depth
 PlayerSystem.update(this, delta);
