@@ -321,9 +321,9 @@ cloudPositions.forEach(([x, y], index) => {
 
 // Flying seagulls — only three
 const seagullPositions = [
-    [100, 280],
-    [900, 360],
-    [520, 85]
+    [100, 250],
+    [900, 350],
+    [520, 90]
 ];
 
 seagullPositions.forEach(([x, y], index) => {
