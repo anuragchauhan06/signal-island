@@ -323,7 +323,7 @@ cloudPositions.forEach(([x, y], index) => {
 const seagullPositions = [
     [100, 250],
     [900, 350],
-    [520, 90]
+    [520, 95]
 ];
 
 seagullPositions.forEach(([x, y], index) => {
