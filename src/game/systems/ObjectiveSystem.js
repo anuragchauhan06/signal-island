@@ -404,7 +404,7 @@ if (
         const foundText = scene.add.text(
             scene.player.x,
             scene.player.y - 40,
-            'RARE ARTIFACT FOUND!',
+            'RARE ARTIFACT FOUND!!',
             {
                 fontSize: '20px',
                 color: '#ffd166',
