@@ -331,9 +331,9 @@ addAncientParticles(14, 18);
 // Glowing mushrooms — Forgotten Shores
 const mushroomSpots = [
     [11, 10],
-    [22, 8],
+    [22, 11],
     [12, 18],
-    [22, 18],
+    [22, 19],
     [16, 5]
 ];
 
