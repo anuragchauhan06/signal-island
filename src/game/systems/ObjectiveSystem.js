@@ -9,6 +9,54 @@ export class ObjectiveSystem {
         scene.fragmentCount = 0;
         scene.beaconActivated = false;
 
+      // Ancient relic collectibles — Forgotten Desert only
+if (level.name === 'The Forgotten Desert' && level.relics) {
+    scene.relics = [];
+    scene.relicCount = 0;
+
+    level.relics.forEach(([gridX, gridY], index) => {
+        const x = gridX * tileSize + 16;
+        const y = gridY * tileSize + 16;
+
+        const relic = scene.add.star(
+            x, y, 6, 7, 15, 0xffc857
+        );
+
+        relic.setStrokeStyle(2, 0xfff1b8);
+        relic.setDepth(y + 5);
+
+        scene.tweens.add({
+            targets: relic,
+            y: y - 9,
+            angle: 360,
+            scale: 1.2,
+            duration: 1500 + index * 200,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+
+        scene.relics.push(relic);
+    });
+
+    // Desert relic counter
+    scene.relicText = scene.add.text(
+        25, 62,
+        'Relics: 0/3',
+        {
+            fontSize: '16px',
+            color: '#ffd166',
+            fontStyle: 'bold',
+            stroke: '#000000',
+            strokeThickness: 3
+        }
+    );
+
+    scene.relicText
+        .setScrollFactor(0)
+        .setDepth(1000);
+}
+
         level.fragments.forEach(([gridX, gridY]) => {
             const x = gridX * tileSize + 16;
             const y = gridY * tileSize + 16;
@@ -286,6 +334,56 @@ for (let i = 0; i < 8; i++) {
 
             return true;
         });
+        // Collect ancient desert relics
+if (scene.relics) {
+    scene.relics = scene.relics.filter(relic => {
+        const distance = Math.hypot(
+            scene.player.x - relic.x,
+            scene.player.y - relic.y
+        );
+
+        if (distance < 24) {
+            const x = relic.x;
+            const y = relic.y;
+
+            relic.destroy();
+            scene.relicCount++;
+            scene.relicText.setText(
+    `Relics: ${scene.relicCount}/${scene.currentLevel.relics.length}`
+);
+
+            const pickupText = scene.add.text(
+                x, y - 24,
+                '+1 RELIC',
+                {
+                    fontSize: '16px',
+                    color: '#ffd166',
+                    fontStyle: 'bold',
+                    stroke: '#000000',
+                    strokeThickness: 4
+                }
+            ).setOrigin(0.5).setDepth(10000);
+
+            scene.tweens.add({
+                targets: pickupText,
+                y: pickupText.y - 45,
+                alpha: 0,
+                duration: 900,
+                ease: 'Power2',
+                onComplete: () => pickupText.destroy()
+            });
+
+            scene.playTone(880, 0.12);
+            scene.time.delayedCall(100, () => {
+                scene.playTone(1175, 0.16);
+            });
+
+            return false;
+        }
+
+        return true;
+    });
+}
 // Collect hidden energy artifact
 if (
     scene.hiddenArtifact &&
