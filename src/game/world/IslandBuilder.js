@@ -365,8 +365,8 @@ mushroomSpots.forEach(([gridX, gridY], i) => {
 });
 // Ancient crystal formations
 const crystalSpots = [
-    [10, 15],
-    [23, 14],
+    [10, 12],
+    [23, 15],
     [15, 19]
 ];
 
