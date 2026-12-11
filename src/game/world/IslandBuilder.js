@@ -552,7 +552,7 @@ const trunk = scene.add.rectangle(
             // Glowing details
             const lights = [
                 [-12, -8],
-                [13, 2],
+                [12, 2],
                 [4, -25]
             ];
 
