@@ -29,7 +29,7 @@ export class AudioSystem {
         frequency,
         duration,
         type = 'sine',
-        volume = 0.12
+        volume = 0.15
     ) {
         const context = scene.audioContext;
 
