@@ -530,7 +530,7 @@ const trunk = scene.add.rectangle(
             crown.add(glow);
 
             const leaves = [
-                [-19, 5, 30, 27],
+                [-19, 6, 30, 27],
                 [0, -9, 38, 34],
                 [20, 5, 30, 27],
                 [-8, -22, 29, 25],
