@@ -37,7 +37,7 @@ export class Game extends Scene {
    create(data = {}) {
     const levelKey = data.levelKey && LEVELS[data.levelKey]
         ? data.levelKey
-        : 'level3';
+        : 'level4';
 
     const level = LEVELS[levelKey];
 
