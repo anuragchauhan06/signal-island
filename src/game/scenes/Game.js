@@ -322,7 +322,7 @@ const seagullPositions = [
     [100, 250],
     [900, 350],
     [520, 95],
-    [860,460]
+    [860,450]
 ];
 
 seagullPositions.forEach(([x, y], index) => {
