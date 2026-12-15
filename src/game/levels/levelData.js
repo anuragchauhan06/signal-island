@@ -229,7 +229,8 @@ export const LEVELS = {
 relics: [
     [12, 10],
     [22, 8],
-    [20, 17]
+    [20, 17],
+    [10, 22]
 ],
 
 beacon: { gridX:16, gridY:13 }
