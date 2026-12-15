@@ -228,7 +228,8 @@ const bubblePositions = [
     [140, 210],
     [840, 250],
     [170, 540],
-    [870, 530]
+    [870, 530],
+    [450, 780]
 ];
 
 bubblePositions.forEach(([x, y], index) => {
