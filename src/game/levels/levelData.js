@@ -224,7 +224,7 @@ export const LEVELS = {
             gridY: 9
         },
 
-       fragments: [[9,14],[24,12],[16,18]],
+       fragments: [[9,14],[24,12],[16,20]],
 
 relics: [
     [12, 10],
