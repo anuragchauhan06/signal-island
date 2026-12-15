@@ -287,9 +287,9 @@ cloudPositions.forEach(([x, y], index) => {
     // Layered soft cloud shapes
     const cloudParts = [
         [-15, 2, 32, 15],
-        [0, -5, 35, 21],
+        [0, -5, 35, 22],
         [17, 2, 30, 15],
-        [2, 7, 42, 13]
+        [2, 7, 42, 14]
     ];
 
     cloudParts.forEach(([offsetX, offsetY, width, height]) => {
