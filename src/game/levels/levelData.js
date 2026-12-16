@@ -159,8 +159,8 @@ export const LEVELS = {
         ],
 
         fragments: [
-            [24, 7],
-            [11, 12],
+            [24, 8],
+            [11, 13],
             [17, 18]
         ],
 
@@ -170,7 +170,7 @@ export const LEVELS = {
         }
     },
     level4: {
-        name: 'The Forgotten Desert',
+        name: 'THE Forgotten Desert',
         nextLevel: null,
 
         world: {
