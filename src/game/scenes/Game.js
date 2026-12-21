@@ -226,7 +226,7 @@ fishPositions.forEach(([x, y, direction], index) => {
 // Rising ocean bubbles
 const bubblePositions = [
     [140, 220],
-    [840, 250],
+    [850, 250],
     [180, 540],
     [860, 530]
 ];
