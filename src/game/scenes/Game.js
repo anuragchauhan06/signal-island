@@ -227,7 +227,7 @@ fishPositions.forEach(([x, y, direction], index) => {
 const bubblePositions = [
     [140, 220],
     [840, 250],
-    [170, 540],
+    [180, 540],
     [860, 530]
 ];
 
