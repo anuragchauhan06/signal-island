@@ -215,7 +215,7 @@ export const LEVELS = {
         ruins: [
             [15, 8],
             [20, 10],
-            [12, 15]
+            [12, 16]
         ],
 
         oasis: {
