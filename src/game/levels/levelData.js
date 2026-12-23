@@ -181,7 +181,7 @@ export const LEVELS = {
 
         // Wide desert landscape
         shape: [
-            [14, 17],
+            [14, 18],
             [11, 20],
             [9, 22],
             [8, 23],
