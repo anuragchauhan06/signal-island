@@ -161,7 +161,8 @@ export const LEVELS = {
         fragments: [
             [24, 7],
             [11, 12],
-            [17, 18]
+            [17, 18],
+            [10, 28]
         ],
 
         beacon: {
