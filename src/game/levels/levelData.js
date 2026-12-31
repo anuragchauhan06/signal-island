@@ -34,8 +34,7 @@ export const LEVELS = {
         trees: [
             [11, 8],
             [21, 9],
-            [10, 15],
-            [22, 14]
+            [10, 15]
         ],
 
         rocks: [
